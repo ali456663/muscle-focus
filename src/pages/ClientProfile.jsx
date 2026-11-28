@@ -3798,6 +3798,16 @@ const tricepsPushdownEx = {
       ['Armarna nästan raka hela vägen.', 'Känn latsen arbeta – inte triceps.'],
       'Raka armar i kabel isolerar latsen utan att biceps hjälper till.',
       [['Latissimus dorsi', 'Huvudmålet.'], ['Stora rundmuskeln', 'Hjälper till.']]),
+    inclineDbRow: mk('upper-back/dumbbell-incline-row', 'upper-back/dumbbell-incline-row.gif', 'Chest-Supported Dumbbell Row (Hantelrodd på lutande bänk)', 'Chest-Supported Dumbbell Row', ['upper back', 'lats'], 'chest supported dumbbell row teknik',
+      ['Ställ bänken på ca 30 grader och ligg med bröstet mot dynan.', 'Låt hantlarna hänga rakt ner med raka armar.', 'Dra hantlarna mot höfterna och kläm ihop skulderbladen.', 'Sänk långsamt till full sträckning.'],
+      ['Bröstet ska ligga kvar mot dynan hela tiden – ingen gungning.', 'Tänk "armbågarna bakåt", inte "händerna uppåt".'],
+      'Rodd med bröststöd avlastar ländryggen helt så att all kraft går till ryggmusklerna.',
+      [['Mellersta ryggen (Rhomboideus, mellersta kappmuskeln)', 'Huvudmålet – drar ihop skulderbladen.'], ['Latissimus dorsi', 'Hjälper till att dra armarna bakåt.'], ['Bakre axeln', 'Assisterar.']]),
+    oneArmPulldown: mk('lats/cable-one-arm-pulldown', 'lats/cable-one-arm-pulldown.gif', 'One-Arm Cable Pulldown (Enarms latsdrag i kabel)', 'One-Arm Cable Pulldown', ['lats'], 'one arm cable pulldown teknik',
+      ['Fäst ett enkelt handtag högt i kabelmaskinen.', 'Greppa med en hand och sträck armen helt uppåt.', 'Dra armbågen ner mot sidan av kroppen.', 'Släpp upp kontrollerat och känn latsen sträckas. Byt arm.'],
+      ['Håll överkroppen stilla – rotera inte.', 'Fokusera på att dra med armbågen.'],
+      'Enarmsdrag jämnar ut skillnader mellan sidorna och ger bra kontakt med latsen.',
+      [['Latissimus dorsi', 'Huvudmålet – ryggens bredd.'], ['Stora rundmuskeln', 'Hjälper till.'], ['Biceps', 'Assisterar.']]),
     dbShrug: mk('traps/dumbbell-shrug', 'traps/dumbbell-shrug.gif', 'Dumbbell Shrug (Axelryckningar med hantlar)', 'Dumbbell Shrug', ['trapezius'], 'dumbbell shrug teknik',
       ['Stå med en hantel i varje hand vid sidorna.', 'Lyft axlarna rakt upp.', 'Håll 1 sekund och sänk långsamt.'],
       ['Ingen rullning av axlarna.', 'Tyngre vikt, kort rörelse.'],
@@ -3959,8 +3969,8 @@ const tricepsPushdownEx = {
         [{ ...NEW.dbDecline, sets: 3, reps: '10–12', rest: '45 sek' }, { ...NEW.upperCross, sets: 3, reps: '12–15', rest: '40 sek' }],
       ],
       2: [
-        [{ ...NEW.shrug, sets: 3, reps: '12', rest: '45 sek' }, { ...NEW.hyper, sets: 3, reps: '12–15', rest: '40 sek' }],
-        [{ ...NEW.straightArm, sets: 3, reps: '12–15', rest: '40 sek' }, { ...NEW.dbShrug, sets: 3, reps: '12–15', rest: '40 sek' }],
+        [{ ...NEW.inclineDbRow, sets: 3, reps: '10–12', rest: '45 sek' }, { ...NEW.hyper, sets: 3, reps: '12–15', rest: '40 sek' }],
+        [{ ...NEW.straightArm, sets: 3, reps: '12–15', rest: '40 sek' }, { ...NEW.oneArmPulldown, sets: 3, reps: '10–12 / arm', rest: '40 sek' }],
       ],
       3: [
         [{ ...NEW.seatedCurl, sets: 3, reps: '10–12', rest: '45 sek' }, { ...NEW.walkingLunge, sets: 3, reps: '20 steg', rest: '45 sek' }],
@@ -3974,9 +3984,15 @@ const tricepsPushdownEx = {
         [{ ...NEW.zottman, sets: 3, reps: '10–12', rest: '40 sek' }, { ...NEW.ropeHammer, sets: 3, reps: '12', rest: '40 sek' }],
         [{ ...NEW.dbCurl, sets: 3, reps: '10–12', rest: '40 sek' }, { ...NEW.deadBug, sets: 3, reps: '10 / sida', rest: '30 sek' }],
       ],
+      // Shrugs (kappmuskeln) hör till axelpasset
       6: [
-        [{ ...NEW.seatedLateral, sets: 3, reps: '12–15', rest: '40 sek' }, { ...NEW.rearRow, sets: 3, reps: '12–15', rest: '40 sek' }],
-        [{ ...NEW.frontRaise, sets: 2, reps: '12', rest: '40 sek' }, { ...NEW.inclineLateral, sets: 3, reps: '12–15 / arm', rest: '30 sek' }],
+        [{ ...NEW.seatedLateral, sets: 3, reps: '12–15', rest: '40 sek' }, { ...NEW.shrug, sets: 3, reps: '12', rest: '45 sek' }],
+        [{ ...NEW.dbShrug, sets: 3, reps: '12–15', rest: '40 sek' }, { ...NEW.inclineLateral, sets: 3, reps: '12–15 / arm', rest: '30 sek' }],
+      ],
+      // Helkroppspass (1–3 dagar): bål och ländrygg vecka 1, ben och bakre axel vecka 2
+      full_body: [
+        [{ ...NEW.hyper, sets: 3, reps: '12–15', rest: '40 sek' }, { ...NEW.deadBug, sets: 3, reps: '10 / sida', rest: '30 sek' }],
+        [{ ...NEW.walkingLunge, sets: 3, reps: '20 steg', rest: '45 sek' }, { ...NEW.rearRow, sets: 3, reps: '12–15', rest: '40 sek' }],
       ],
     }
     const CARDIO = [
@@ -3985,7 +4001,9 @@ const tricepsPushdownEx = {
     ]
     ;[0, 1].forEach(w => {
       weeks[w].forEach((day, i) => {
-        const extras = EXTRA_90[day.day]
+        // Välj tillägg efter passets muskelgrupp (inte dagnummer) så att inget hamnar på fel pass
+        const key = { chest: 1, back: 2, legs_full: 3, triceps: 4, biceps_abs: 5, biceps: 5, shoulders: 6, full_body: 'full_body' }[day.splitType]
+        const extras = EXTRA_90[key]
         if (!extras || !day.durationMin || day.splitType === 'rest') return
         const add = extras[w].filter(ex => ex && ex.id).map(ex => ({ ...ex, zone: ex.zone || 'Extra (90 min)', week: w + 1 }))
         weeks[w][i] = {
@@ -4075,16 +4093,31 @@ const tricepsPushdownEx = {
     weeks[w].forEach((day, i) => {
       if (!day || day.splitType === 'rest' || !Array.isArray(day.exercises) || !day.exercises.length) return
       const first = day.exercises[0]
+      // Ramp-up: kör övningen UTAN extra vikt – bara den tomma skivstången – för att öva tekniken.
+      // Saknar övningen skivstång används lättaste möjliga motstånd (kroppsvikt, lättaste hantlar/maskin).
+      const firstId = String(first.id || '')
+      const isBarbell = first.equipment === 'barbell' || /barbell|bench-press|deadlift|squat|military|pendlay|ez/.test(firstId) && !/dumbbell|lever|machine|hack|smith|cable/.test(firstId)
+      const isBodyweight = /chin-up|pull-up|dip|push-up/.test(firstId)
+      const rampLoad = isBarbell
+        ? 'bara den tomma skivstången – ingen extra vikt'
+        : isBodyweight
+          ? 'med hjälp (gummiband eller assisterad maskin) eller bara halva rörelsen – inte till trötthet'
+          : 'lättaste möjliga vikt (lättaste hantlarna eller lägsta vikten i maskinen)'
       const ramp = {
         ...first,
         name: `${first.name} (Ramp-up)`,
         name_en: `${first.name_en || first.name} (Ramp-up)`,
         sets: 2,
-        reps: '5–8',
-        rest: '1–2 min',
+        reps: '10–12',
+        rest: '1 min',
         zone: 'Uppvärmning',
         isWarmup: true,
-        note: 'Specifik uppvärmning inför passets tyngsta baslyft. Set 1: ca 40–50 % av arbetsvikten × 8 reps. Set 2: ca 60–70 % × 5 reps. Öka vikten gradvis – det ska kännas lätt, inte tröttande.',
+        instructions: [
+          `Uppvärmningsset: kör övningen ${rampLoad}.`,
+          'Gör 2 set × 10–12 reps i lugnt tempo med perfekt teknik.',
+          ...(Array.isArray(first.instructions) ? first.instructions : []),
+        ],
+        note: `Specifik uppvärmning inför passets tyngsta baslyft. Kör ${rampLoad}, 2 × 10–12 reps. Fokusera på tekniken – det ska kännas lätt. Lägg sedan på vikt till arbetsseten.`,
       }
       weeks[w][i] = {
         ...day,
