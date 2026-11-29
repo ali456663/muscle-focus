@@ -84,6 +84,16 @@ function MealCard({ meal }) {
           </ol>
         </div>
       </div>
+      {meal.videoUrl && (
+        <a
+          href={meal.videoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#dc2626', color: '#fff', borderRadius: '8px', padding: '8px 14px', fontSize: '0.82rem', fontWeight: 700, textDecoration: 'none' }}
+        >
+          ▶ Se hur du lagar den på YouTube
+        </a>
+      )}
       {meal.tip && (
         <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '8px 12px', fontSize: '0.82rem', color: '#166534' }}>
           💡 {meal.tip}
@@ -94,8 +104,10 @@ function MealCard({ meal }) {
 }
 
 export default function MealPlanWeek({ targets, data, dayOfTrial = 1 }) {
-  const week = useMemo(() => buildWeekPlan(targets, data || {}), [targets, data])
+  const todayWeek = dayOfTrial > 7 ? 1 : 0
   const todayIdx = ((Math.max(1, dayOfTrial) - 1) % 7)
+  const [weekIdx, setWeekIdx] = useState(todayWeek)
+  const week = useMemo(() => buildWeekPlan(targets, data || {}, weekIdx), [targets, data, weekIdx])
   const [active, setActive] = useState(todayIdx)
   const [showList, setShowList] = useState(false)
   const list = useMemo(() => shoppingList(week), [week])
@@ -107,11 +119,30 @@ export default function MealPlanWeek({ targets, data, dayOfTrial = 1 }) {
       <Calculation c={targets} weightKg={data?.weight} />
 
       <div style={{ ...card, marginBottom: '14px', background: 'linear-gradient(135deg, #fffbeb, #fef3c7)', border: '1px solid #fde68a' }}>
-        <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#78350f' }}>🍽️ Ditt kostschema – vecka 1</h3>
+        <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#78350f' }}>🍽️ Ditt kostschema – 14 dagar</h3>
         <p style={{ margin: 0, fontSize: '0.86rem', color: '#78350f', lineHeight: 1.5 }}>
-          Fyra måltider per dag med recept och exakta mängder anpassade till dina makron{diet ? ` och din ${diet} kost` : ''}. Vecka 2 upprepar samma recept.
+          Fyra måltider per dag med recept och exakta mängder anpassade till dina makron{diet ? ` och din ${diet} kost` : ''}. Vecka 2 har helt nya recept.
           Väg maten okokt de första veckorna – sedan lär du dig se portionerna med blotta ögat.
         </p>
+      </div>
+
+      <div role="tablist" aria-label="Välj vecka" style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
+        {[0, 1].map(w => (
+          <button
+            key={w}
+            type="button"
+            role="tab"
+            aria-selected={weekIdx === w}
+            onClick={() => { setWeekIdx(w); setActive(w === todayWeek ? todayIdx : 0) }}
+            style={{
+              flex: 1, padding: '10px 14px', borderRadius: '10px', cursor: 'pointer', fontWeight: 800, fontSize: '0.92rem',
+              border: weekIdx === w ? '2px solid #78350f' : '1px solid #d1d5db',
+              background: weekIdx === w ? '#78350f' : '#fff', color: weekIdx === w ? '#fff' : '#374151',
+            }}
+          >
+            Vecka {w + 1}{w === todayWeek ? ' · nu' : ''}
+          </button>
+        ))}
       </div>
 
       <div role="tablist" aria-label="Välj dag" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '14px' }}>
@@ -128,7 +159,7 @@ export default function MealPlanWeek({ targets, data, dayOfTrial = 1 }) {
               background: active === i ? '#b45309' : '#fff', color: active === i ? '#fff' : '#374151',
             }}
           >
-            Dag {d.day}{i === todayIdx ? ' · idag' : ''}
+            Dag {d.day}{weekIdx === todayWeek && i === todayIdx ? ' · idag' : ''}
           </button>
         ))}
       </div>
@@ -157,7 +188,7 @@ export default function MealPlanWeek({ targets, data, dayOfTrial = 1 }) {
           aria-expanded={showList}
           style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '1.05rem', fontWeight: 900, color: '#111827', width: '100%', textAlign: 'left' }}
         >
-          🛒 Inköpslista för hela veckan {showList ? '▲' : '▼'}
+          🛒 Inköpslista för vecka {weekIdx + 1} {showList ? '▲' : '▼'}
         </button>
         {showList && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginTop: '12px' }}>

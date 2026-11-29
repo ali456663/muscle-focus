@@ -7,23 +7,23 @@
 
 export const FOODS = {
   // Proteinkällor
-  chicken:   { name: 'Kycklingfilé', short: 'kycklingen', title: 'Kyckling', kcal: 110, p: 23, c: 0, f: 1.5, role: 'protein', group: 'Kött & fisk' },
-  turkey:    { name: 'Kalkonfilé', short: 'kalkonen', title: 'Kalkon', kcal: 105, p: 24, c: 0, f: 1, role: 'protein', group: 'Kött & fisk' },
-  beefMince: { name: 'Nötfärs 10 %', short: 'färsen', title: 'Köttfärs', kcal: 175, p: 20, c: 0, f: 10, role: 'protein', group: 'Kött & fisk' },
-  turkeyMince: { name: 'Kalkonfärs', short: 'färsen', title: 'Kalkonfärs', kcal: 130, p: 21, c: 0, f: 5, role: 'protein', group: 'Kött & fisk' },
-  salmon:    { name: 'Laxfilé', short: 'laxen', title: 'Lax', kcal: 200, p: 20, c: 0, f: 13, role: 'protein', group: 'Kött & fisk' },
-  cod:       { name: 'Torskfilé', short: 'torsken', title: 'Torsk', kcal: 75, p: 17.5, c: 0, f: 0.6, role: 'protein', group: 'Kött & fisk' },
-  tuna:      { name: 'Tonfisk i vatten (avrunnen)', short: 'tonfisken', title: 'Tonfisk', kcal: 110, p: 25, c: 0, f: 1, role: 'protein', group: 'Kött & fisk' },
-  shrimp:    { name: 'Räkor (skalade)', short: 'räkorna', title: 'Räkor', kcal: 80, p: 18, c: 0, f: 1, role: 'protein', group: 'Kött & fisk' },
-  egg:       { name: 'Ägg', short: 'äggen', title: 'Ägg', kcal: 140, p: 12.5, c: 0.5, f: 10, role: 'protein', unit: 55, unitName: 'st', group: 'Mejeri & ägg' },
-  quark:     { name: 'Kvarg naturell', short: 'kvargen', title: 'Kvarg', kcal: 62, p: 11, c: 3.5, f: 0.2, role: 'protein', group: 'Mejeri & ägg' },
-  skyr:      { name: 'Skyr naturell', short: 'skyren', title: 'Skyr', kcal: 60, p: 11, c: 4, f: 0.2, role: 'protein', group: 'Mejeri & ägg' },
-  cottage:   { name: 'Keso', short: 'keson', title: 'Keso', kcal: 100, p: 12, c: 3, f: 4.5, role: 'protein', group: 'Mejeri & ägg' },
+  chicken:   { name: 'Kycklingfilé', short: 'kycklingen', title: 'Kyckling', prefix: 'Kyckling', kcal: 110, p: 23, c: 0, f: 1.5, role: 'protein', group: 'Kött & fisk' },
+  turkey:    { name: 'Kalkonfilé', short: 'kalkonen', title: 'Kalkon', prefix: 'Kalkon', kcal: 105, p: 24, c: 0, f: 1, role: 'protein', group: 'Kött & fisk' },
+  beefMince: { name: 'Nötfärs 10 %', short: 'färsen', title: 'Köttfärs', prefix: 'Köttfärs', kcal: 175, p: 20, c: 0, f: 10, role: 'protein', group: 'Kött & fisk' },
+  turkeyMince: { name: 'Kalkonfärs', short: 'färsen', title: 'Kalkonfärs', prefix: 'Kalkonfärs', kcal: 130, p: 21, c: 0, f: 5, role: 'protein', group: 'Kött & fisk' },
+  salmon:    { name: 'Laxfilé', short: 'laxen', title: 'Lax', prefix: 'Lax', kcal: 200, p: 20, c: 0, f: 13, role: 'protein', group: 'Kött & fisk' },
+  cod:       { name: 'Torskfilé', short: 'torsken', title: 'Torsk', prefix: 'Torsk', kcal: 75, p: 17.5, c: 0, f: 0.6, role: 'protein', group: 'Kött & fisk' },
+  tuna:      { name: 'Tonfisk i vatten (avrunnen)', short: 'tonfisken', title: 'Tonfisk', prefix: 'Tonfisk', kcal: 110, p: 25, c: 0, f: 1, role: 'protein', group: 'Kött & fisk' },
+  shrimp:    { name: 'Räkor (skalade)', short: 'räkorna', title: 'Räkor', prefix: 'Räk', kcal: 80, p: 18, c: 0, f: 1, role: 'protein', group: 'Kött & fisk' },
+  egg:       { name: 'Ägg', short: 'äggen', title: 'Ägg', prefix: 'Ägg', kcal: 140, p: 12.5, c: 0.5, f: 10, role: 'protein', unit: 55, unitName: 'st', group: 'Mejeri & ägg' },
+  quark:     { name: 'Kvarg naturell', short: 'kvargen', title: 'Kvarg', prefix: 'Kvarg', kcal: 62, p: 11, c: 3.5, f: 0.2, role: 'protein', group: 'Mejeri & ägg' },
+  skyr:      { name: 'Skyr naturell', short: 'skyren', title: 'Skyr', prefix: 'Skyr', kcal: 60, p: 11, c: 4, f: 0.2, role: 'protein', group: 'Mejeri & ägg' },
+  cottage:   { name: 'Keso', short: 'keson', title: 'Keso', prefix: 'Keso', kcal: 100, p: 12, c: 3, f: 4.5, role: 'protein', group: 'Mejeri & ägg' },
   cheese:    { name: 'Hårdost 17 %', short: 'osten', title: 'Ost', kcal: 280, p: 30, c: 0, f: 17, role: 'protein', group: 'Mejeri & ägg' },
-  tofu:      { name: 'Tofu (fast)', short: 'tofun', title: 'Tofu', kcal: 120, p: 13, c: 2, f: 7, role: 'protein', group: 'Vegetariskt' },
-  vegChunks: { name: 'Vegobitar (soja)', short: 'vegobitarna', title: 'Vegobitar', kcal: 150, p: 17, c: 6, f: 6, role: 'protein', group: 'Vegetariskt' },
-  soyMince:  { name: 'Sojafärs (fryst)', short: 'sojafärsen', title: 'Sojafärs', kcal: 140, p: 17, c: 5, f: 5, role: 'protein', group: 'Vegetariskt' },
-  soyYoghurt:{ name: 'Sojayoghurt naturell (proteinrik)', short: 'sojayoghurten', title: 'Sojayoghurt', kcal: 65, p: 6, c: 3, f: 3, role: 'protein', group: 'Vegetariskt' },
+  tofu:      { name: 'Tofu (fast)', short: 'tofun', title: 'Tofu', prefix: 'Tofu', kcal: 120, p: 13, c: 2, f: 7, role: 'protein', group: 'Vegetariskt' },
+  vegChunks: { name: 'Vegobitar (soja)', short: 'vegobitarna', title: 'Vegobitar', prefix: 'Vego', kcal: 150, p: 17, c: 6, f: 6, role: 'protein', group: 'Vegetariskt' },
+  soyMince:  { name: 'Sojafärs (fryst)', short: 'sojafärsen', title: 'Sojafärs', prefix: 'Sojafärs', kcal: 140, p: 17, c: 5, f: 5, role: 'protein', group: 'Vegetariskt' },
+  soyYoghurt:{ name: 'Sojayoghurt naturell (proteinrik)', short: 'sojayoghurten', title: 'Sojayoghurt', prefix: 'Sojayoghurt', kcal: 65, p: 6, c: 3, f: 3, role: 'protein', group: 'Vegetariskt' },
   // Kolhydratkällor
   oats:      { name: 'Havregryn', short: 'havregrynen', title: 'Havregryn', kcal: 370, p: 13, c: 59, f: 7, role: 'carb', group: 'Skafferi' },
   milk:      { name: 'Mjölk 1,5 %', short: 'mjölken', title: 'Mjölk', kcal: 46, p: 3.5, c: 4.8, f: 1.5, role: 'carb', group: 'Mejeri & ägg' },
@@ -36,7 +36,7 @@ export const FOODS = {
   ryeBread:  { name: 'Fullkornsrågbröd', short: 'brödet', title: 'Rågbröd', kcal: 240, p: 8, c: 42, f: 3, role: 'carb', unit: 35, unitName: 'skivor', group: 'Skafferi' },
   crispbread:{ name: 'Fullkornsknäckebröd', short: 'knäckebrödet', title: 'Knäckebröd', kcal: 340, p: 10, c: 60, f: 2, role: 'carb', unit: 12, unitName: 'skivor', group: 'Skafferi' },
   tortilla:  { name: 'Fullkornstortilla', short: 'tortillorna', title: 'Tortilla', kcal: 300, p: 9, c: 48, f: 7, role: 'carb', unit: 40, unitName: 'st', group: 'Skafferi' },
-  chickpeas: { name: 'Kikärtor (kokta)', short: 'kikärtorna', title: 'Kikärtor', kcal: 140, p: 7.5, c: 18, f: 2.5, role: 'carb', group: 'Skafferi' },
+  chickpeas: { name: 'Kikärtor (kokta)', short: 'kikärtorna', title: 'Kikärtor', prefix: 'Kikärts', kcal: 140, p: 7.5, c: 18, f: 2.5, role: 'carb', group: 'Skafferi' },
   blueberries:{ name: 'Blåbär (färska/frysta)', short: 'blåbären', title: 'Blåbär', kcal: 51, p: 0.7, c: 10.6, f: 0.6, role: 'carb', group: 'Frukt & grönt' },
   banana:    { name: 'Banan', short: 'bananen', title: 'Banan', kcal: 95, p: 1.1, c: 21, f: 0.3, role: 'carb', group: 'Frukt & grönt' },
   apple:     { name: 'Äpple', short: 'äpplet', title: 'Äpple', kcal: 52, p: 0.3, c: 12, f: 0.2, role: 'carb', group: 'Frukt & grönt' },
@@ -112,19 +112,19 @@ const DAYS = [
   {
     theme: 'Proteinrik frukost',
     breakfast: {
-      name: '{egg:t}röra med spenat på rågbröd', time: 10,
+      name: '{egg:p}röra med spenat på rågbröd', time: 10,
       items: [['egg', 165], ['spinach', 50], ['ryeBread', 70], ['tomato', 100], ['oliveOil', 5]],
       steps: ['[[egg|Knäck äggen i en skål, tillsätt en nypa salt och vispa med en gaffel.|Smula tofun med en gaffel och krydda med salt, peppar och en nypa gurkmeja (ger gul färg).]]', 'Värm {oliveOil} i en stekpanna på medelvärme och fräs {spinach} 30 sekunder.', '[[egg|Häll i äggen och rör långsamt med en stekspade tills äggröran stelnat men är krämig, ca 2 minuter.|Tillsätt tofun och stek under omrörning 4–5 minuter tills den är varm och lätt gyllene.]]', 'Rosta {ryeBread} och lägg röran ovanpå. Servera med skivad {tomato}.'],
       tip: '[[egg|Låg värme ger krämigast äggröra – ta av pannan när den fortfarande är lite blank.|Gurkmeja och lite svart salt (kala namak) ger tofuröran äggsmak.]]',
     },
     lunch: {
-      name: '{tuna:t}sallad med kikärtor', time: 10,
+      name: '{tuna:p}sallad med kikärtor', time: 10,
       items: [['tuna', 120], ['chickpeas', 120], ['lettuce', 80], ['cucumber', 80], ['tomato', 80], ['oliveOil', 10], ['crispbread', 24]],
       steps: ['Skölj {chickpeas} och låt rinna av.', 'Hacka {lettuce}, {cucumber} och {tomato}.', 'Blanda allt i en skål med {tuna} och {chickpeas}.', 'Ringla över {oliveOil}, pressa över citron och smaka av med salt och peppar. Servera med {crispbread}.'],
       tip: 'Funkar utmärkt som matlåda – häll på dressingen först när du ska äta.',
     },
     dinner: {
-      name: '{beefMince:t}sås med fullkornspasta', time: 25,
+      name: '{beefMince:p}sås med fullkornspasta', time: 25,
       items: [['beefMince', 130], ['pasta', 80], ['crushedTomato', 200], ['onion', 50], ['carrot', 50], ['oliveOil', 5]],
       steps: ['Koka {pasta} enligt förpackningen.', 'Hacka {onion} och riv {carrot}.', 'Bryn {beefMince} i {oliveOil} och tillsätt {onion} och {carrot}.', 'Häll i {crushedTomato}, krydda med salt, peppar och oregano och låt puttra 10 minuter.', 'Servera såsen över pastan.'],
       tip: 'Riven morot i såsen ger mer grönsaker utan att det märks.',
@@ -145,7 +145,7 @@ const DAYS = [
       tip: 'Gör tre burkar på en gång – de håller 3 dagar i kylen.',
     },
     lunch: {
-      name: '{turkey:t}wrap med avokado', time: 15,
+      name: '{turkey:p}wrap med avokado', time: 15,
       items: [['tortilla', 80], ['turkey', 130], ['lettuce', 50], ['pepper', 60], ['avocado', 50]],
       steps: ['Skär {turkey} i strimlor och stek dem 5–6 minuter med salt, peppar och spiskummin.', 'Mosa {avocado} med en nypa salt och lite citron.', 'Bred avokadoröran på {tortilla}, lägg på {lettuce}, strimlad {pepper} och {turkey}.', 'Rulla ihop hårt och dela på mitten.'],
       tip: 'Linda in wrapen i folie så håller den ihop i matlådan.',
@@ -172,7 +172,7 @@ const DAYS = [
       tip: 'Smeten räcker till 6–8 små pannkakor. Överblivna går att frysa.',
     },
     lunch: {
-      name: '{chicken:t}wok med ris', time: 20,
+      name: '{chicken:p}wok med ris', time: 20,
       items: [['chicken', 150], ['rice', 70], ['wokVeg', 200], ['oliveOil', 10]],
       steps: ['Koka {rice} enligt förpackningen.', 'Skär {chicken} i strimlor.', 'Hetta upp {oliveOil} i en wokpanna och stek {chicken} på hög värme 5 minuter.', 'Tillsätt {wokVeg} och woka 4 minuter till. Smaka av med soja, vitlök och ingefära.', 'Servera över riset.'],
       tip: 'Använd låg-salt-soja för mindre salt.',
@@ -199,7 +199,7 @@ const DAYS = [
       tip: 'Klar på 5 minuter – perfekt när morgonen är stressig.',
     },
     lunch: {
-      name: '{chicken:t}sallad med potatis och fetaost', time: 25,
+      name: '{chicken:p}sallad med potatis och fetaost', time: 25,
       items: [['chicken', 140], ['potato', 250], ['lettuce', 80], ['tomato', 80], ['feta', 30], ['oliveOil', 10]],
       steps: ['Koka {potato} i 15–20 minuter och låt svalna.', 'Stek {chicken} i hälften av {oliveOil} och skär i bitar.', 'Blanda {lettuce}, {tomato}, potatis i bitar och {chicken}.', 'Smula över {feta} och ringla över resten av {oliveOil} med lite citron.'],
       tip: 'Kokt potatis som fått svalna går utmärkt att förbereda dagen innan.',
@@ -226,7 +226,7 @@ const DAYS = [
       tip: 'Avokado ger nyttiga fetter som håller dig mätt länge.',
     },
     lunch: {
-      name: '{shrimp:t}sallad med quinoa', time: 15,
+      name: '{shrimp:p}sallad med quinoa', time: 15,
       items: [['shrimp', 150], ['quinoa', 60], ['lettuce', 80], ['cucumber', 80], ['pepper', 60], ['oliveOil', 10]],
       steps: ['Koka {quinoa} i ca 12 minuter och låt svalna.', 'Hacka {lettuce}, {cucumber} och {pepper}.', 'Blanda allt med {shrimp} och {quinoa}.', 'Ringla över {oliveOil} och pressa över citron.'],
       tip: 'Köp frysta skalade räkor – tina dem i kallt vatten på 10 minuter.',
@@ -273,6 +273,217 @@ const DAYS = [
   },
 ]
 
+// Vecka 2 – helt nya recept (inga upprepningar från vecka 1)
+const DAYS_W2 = [
+  {
+    theme: 'Ny vecka – fräsch start',
+    breakfast: {
+      name: 'Smoothiebowl med bär och havre', time: 7, yt: 'smoothie bowl bär recept',
+      items: [['skyr', 200], ['milk', 100], ['blueberries', 100], ['banana', 80], ['oats', 30], ['chia', 10]],
+      steps: ['Mixa {skyr}, {milk}, hälften av {blueberries} och {banana} till en tjock smoothie.', 'Häll upp i en skål.', 'Toppa med {oats}, {chia} och resten av {blueberries}.'],
+      tip: 'Använd frysta bär – då blir bowlen tjock och kall som glass.',
+    },
+    lunch: {
+      name: 'Burritobowl med {chicken:l}', time: 20, yt: 'burrito bowl kyckling recept',
+      items: [['chicken', 140], ['rice', 60], ['chickpeas', 80], ['pepper', 80], ['tomato', 80], ['avocado', 40]],
+      steps: ['Koka {rice}.', 'Krydda {chicken} med spiskummin, paprikapulver och salt och stek 6–8 minuter.', 'Värm {chickpeas} i pannan de sista 2 minuterna.', 'Hacka {pepper} och {tomato} och skiva {avocado}.', 'Bygg skålen med ris i botten och resten ovanpå. Pressa över lime.'],
+      tip: 'Bygg 3 skålar på en gång – perfekta matlådor.',
+    },
+    dinner: {
+      name: '{cod:t} i tomatsås med ris', time: 25, yt: 'torsk i tomatsås recept',
+      items: [['cod', 170], ['rice', 70], ['crushedTomato', 200], ['onion', 50], ['spinach', 50], ['oliveOil', 10]],
+      steps: ['Koka {rice}.', 'Fräs hackad {onion} i {oliveOil} i en vid stekpanna.', 'Häll i {crushedTomato}, krydda med salt, peppar och vitlök och låt puttra 5 minuter.', 'Rör ner {spinach}, lägg {cod} i såsen, lägg på lock och låt sjuda 8–10 minuter.', 'Servera med riset.'],
+      tip: 'Fisken är klar när den flagnar lätt med en gaffel.',
+    },
+    snack: {
+      name: '{quark:t} med äpple och kanel', time: 3, yt: 'kvarg äpple kanel mellanmål',
+      items: [['quark', 200], ['apple', 120], ['walnuts', 10]],
+      steps: ['Tärna {apple}.', 'Blanda {quark} med kanel och toppa med äpplet och hackade {walnuts}.'],
+      tip: 'Kanel ger söt smak utan socker.',
+    },
+  },
+  {
+    theme: 'Mättande och färgglad',
+    breakfast: {
+      name: '[[egg|Omelett|Tofuröra]] med paprika och {cheese:l}', time: 10, yt: 'omelett paprika ost recept',
+      items: [['egg', 165], ['pepper', 80], ['cheese', 20], ['ryeBread', 35], ['oliveOil', 5]],
+      steps: ['[[egg|Vispa äggen med en nypa salt och peppar.|Smula tofun och krydda med salt, peppar och gurkmeja.]]', 'Fräs tärnad {pepper} i {oliveOil} 2 minuter.', '[[egg|Häll i äggen, låt stelna på låg värme och strö över riven ost. Vik ihop omeletten.|Tillsätt tofun och stek 4 minuter. Strö över {cheese} på slutet.]]', 'Servera med {ryeBread}.'],
+      tip: 'Lock på pannan gör att omeletten stelnar jämnt utan att bli bränd.',
+    },
+    lunch: {
+      name: '{salmon:p}sallad med quinoa', time: 20, yt: 'laxsallad quinoa recept',
+      items: [['salmon', 120], ['quinoa', 60], ['lettuce', 80], ['cucumber', 80], ['avocado', 40], ['oliveOil', 5]],
+      steps: ['Koka {quinoa} i ca 12 minuter och låt svalna.', 'Stek {salmon} 4 minuter per sida och dela i bitar.', 'Blanda {lettuce}, {cucumber}, {quinoa} och skivad {avocado}.', 'Lägg {salmon} ovanpå och ringla över {oliveOil} och citron.'],
+      tip: 'Gott även med kall lax från dagen innan.',
+    },
+    dinner: {
+      name: '{turkeyMince:p}bullar med potatis och broccoli', time: 30, yt: 'kalkonköttbullar recept',
+      items: [['turkeyMince', 140], ['potato', 250], ['broccoli', 150], ['oats', 15], ['oliveOil', 5]],
+      steps: ['Koka {potato} i 15–20 minuter.', 'Blanda {turkeyMince} med {oats}, salt, peppar och lite vatten. Rulla till ca 10 bullar.', 'Stek bullarna i {oliveOil} på medelvärme i 8–10 minuter tills de är genomstekta.', 'Ångkoka {broccoli} 4–5 minuter och servera allt tillsammans.'],
+      tip: 'Havregryn binder smeten i stället för ströbröd och ger mer fibrer.',
+    },
+    snack: {
+      name: 'Hummus med morötter och knäckebröd', time: 3, yt: 'hummus mellanmål',
+      items: [['hummus', 40], ['carrot', 120], ['crispbread', 24]],
+      steps: ['Skär {carrot} i stavar.', 'Doppa morötterna och {crispbread} i {hummus}.'],
+      tip: 'Kikärtorna i hummus ger både protein och fibrer.',
+    },
+  },
+  {
+    theme: 'Enkla favoriter',
+    breakfast: {
+      name: 'Rågmacka med {cottage:l} och {egg:l}', time: 10, yt: 'rågbröd keso ägg frukost',
+      items: [['ryeBread', 70], ['cottage', 100], ['egg', 55], ['tomato', 80], ['cucumber', 50]],
+      steps: ['[[egg|Koka ägget i 8–9 minuter och skala.|Skiva tofun och stek den 2 minuter per sida.]]', 'Bred {cottage} på {ryeBread}.', 'Toppa med skivad {egg}, {tomato} och {cucumber}. Krydda med salt och svartpeppar.'],
+      tip: 'Keso på mackan ger extra protein utan mycket fett.',
+    },
+    lunch: {
+      name: 'Pasta med {chicken:l}, spenat och tomat', time: 20, yt: 'kycklingpasta spenat recept',
+      items: [['pasta', 75], ['chicken', 130], ['spinach', 60], ['tomato', 80], ['oliveOil', 10], ['cheese', 10]],
+      steps: ['Koka {pasta} enligt förpackningen.', 'Stek {chicken} i bitar i {oliveOil} 6–8 minuter.', 'Tillsätt halverade {tomato} och {spinach} och låt spenaten sjunka ihop.', 'Blanda med pastan och toppa med riven {cheese}.'],
+      tip: 'Spara lite pastavatten – en skvätt gör såsen krämigare.',
+    },
+    dinner: {
+      name: '{shrimp:p}wok med ris', time: 15, yt: 'räkwok recept',
+      items: [['shrimp', 160], ['rice', 70], ['wokVeg', 200], ['oliveOil', 10]],
+      steps: ['Koka {rice}.', 'Hetta upp {oliveOil} i en wokpanna och woka {wokVeg} 3 minuter.', 'Tillsätt {shrimp} och woka 2 minuter till. Smaka av med soja, vitlök och chili.', 'Servera över riset.'],
+      tip: 'Räkor är redan kokta – värm dem bara kort så blir de inte sega.',
+    },
+    snack: {
+      name: 'Banansmoothie med jordnötssmör', time: 3, yt: 'banan smoothie jordnötssmör',
+      items: [['milk', 250], ['banana', 100], ['peanutButter', 15], ['oats', 20]],
+      steps: ['Lägg {banana}, {peanutButter}, {oats} och {milk} i en mixer.', 'Mixa 30 sekunder och drick direkt.'],
+      tip: 'Perfekt direkt efter träningen.',
+    },
+  },
+  {
+    theme: 'Värmande mat',
+    breakfast: {
+      name: 'Bärgröt med {quark:l} och mandlar', time: 8, yt: 'havregrynsgröt bär recept',
+      items: [['oats', 60], ['milk', 200], ['blueberries', 100], ['quark', 120], ['almonds', 10]],
+      steps: ['Koka {oats} och {milk} med frysta {blueberries} i 3–4 minuter – gröten blir lila.', 'Ta av värmen och rör ner {quark}.', 'Toppa med hackade {almonds}.'],
+      tip: 'Frysta bär är lika nyttiga som färska och billigare.',
+    },
+    lunch: {
+      name: '{chicken:p}gryta med kikärtor och ris', time: 25, yt: 'kycklinggryta kikärtor recept',
+      items: [['chicken', 130], ['chickpeas', 100], ['crushedTomato', 150], ['onion', 50], ['rice', 50], ['oliveOil', 5]],
+      steps: ['Koka {rice}.', 'Fräs hackad {onion} och {chicken} i bitar i {oliveOil} 5 minuter.', 'Tillsätt {crushedTomato}, {chickpeas}, curry och spiskummin och låt puttra 10 minuter.', 'Servera grytan med riset.'],
+      tip: 'Grytan blir ännu godare dagen efter – laga gärna dubbelt.',
+    },
+    dinner: {
+      name: '{beefMince:p}biffar med sötpotatismos', time: 30, yt: 'köttfärsbiffar sötpotatismos recept',
+      items: [['beefMince', 130], ['sweetPotato', 250], ['lettuce', 80], ['cucumber', 80], ['oliveOil', 5]],
+      steps: ['Skala {sweetPotato}, skär i bitar och koka mjuk på ca 12 minuter. Mosa med salt och peppar.', 'Forma {beefMince} till 2–3 biffar och krydda.', 'Stek biffarna i {oliveOil} 3–4 minuter per sida.', 'Servera med moset, {lettuce} och {cucumber}.'],
+      tip: 'Sötpotatis ger mycket A-vitamin och fibrer.',
+    },
+    snack: {
+      name: '{skyr:t} med apelsin och mandlar', time: 3, yt: 'skyr apelsin mellanmål',
+      items: [['skyr', 200], ['orange', 150], ['almonds', 10]],
+      steps: ['Skala och dela {orange} i bitar.', 'Lägg på {skyr} och strö över hackade {almonds}.'],
+      tip: 'Apelsin ger C-vitamin som stärker immunförsvaret.',
+    },
+  },
+  {
+    theme: 'Mat att ta med',
+    breakfast: {
+      name: 'Frukostburrito', time: 10, yt: 'frukost burrito recept',
+      items: [['tortilla', 40], ['egg', 110], ['pepper', 60], ['cheese', 15], ['tomato', 60]],
+      steps: ['[[egg|Gör äggröra av äggen med tärnad paprika.|Stek smulad tofu med tärnad paprika, salt och gurkmeja.]]', 'Lägg röran på {tortilla}, strö över {cheese} och tärnad {tomato}.', 'Rulla ihop och värm 1 minut i torr panna så att den håller ihop.'],
+      tip: 'Linda in i folie – går att äta på väg till jobbet.',
+    },
+    lunch: {
+      name: 'Pastasallad med {tuna:l}', time: 15, yt: 'pastasallad tonfisk recept',
+      items: [['pasta', 70], ['tuna', 120], ['cucumber', 80], ['tomato', 80], ['pepper', 60], ['oliveOil', 10]],
+      steps: ['Koka {pasta} och skölj i kallt vatten.', 'Hacka {cucumber}, {tomato} och {pepper}.', 'Blanda allt med {tuna}.', 'Ringla över {oliveOil}, citron, salt och peppar.'],
+      tip: 'Kall pastasallad håller 3 dagar i kylen.',
+    },
+    dinner: {
+      name: 'Grillad {chicken:l} med potatissallad', time: 30, yt: 'grillad kyckling potatissallad recept',
+      items: [['chicken', 150], ['potato', 250], ['lettuce', 60], ['tomato', 80], ['quark', 50], ['oliveOil', 5]],
+      steps: ['Koka {potato}, låt svalna och skär i bitar.', 'Rör ihop {quark} med senap, dill, salt och peppar och blanda med potatisen.', 'Pensla {chicken} med {oliveOil}, krydda och grilla eller stek 6–8 minuter per sida.', 'Servera med potatissalladen, {lettuce} och {tomato}.'],
+      tip: 'Kvarg i stället för majonnäs ger lika krämig potatissallad med mycket mer protein.',
+    },
+    snack: {
+      name: 'Knäckebröd med jordnötssmör och banan', time: 2, yt: 'knäckebröd jordnötssmör banan',
+      items: [['crispbread', 24], ['peanutButter', 15], ['banana', 80]],
+      steps: ['Bred {peanutButter} på {crispbread}.', 'Toppa med skivad {banana}.'],
+      tip: 'Bra energi före ett träningspass.',
+    },
+  },
+  {
+    theme: 'Helgmys',
+    breakfast: {
+      name: 'Shakshuka', time: 20, yt: 'shakshuka recept',
+      items: [['egg', 165], ['crushedTomato', 200], ['onion', 50], ['pepper', 80], ['ryeBread', 35], ['oliveOil', 5]],
+      steps: ['Fräs hackad {onion} och {pepper} i {oliveOil} 4 minuter.', 'Tillsätt {crushedTomato}, spiskummin, paprikapulver och salt och låt puttra 5 minuter.', '[[egg|Gör gropar i såsen och knäck i äggen. Lägg på lock och låt sjuda 6–8 minuter tills vitorna stelnat.|Lägg i tofu i tärningar och låt sjuda 5 minuter.]]', 'Servera direkt ur pannan med {ryeBread}.'],
+      tip: 'Toppa med färsk koriander eller persilja.',
+    },
+    lunch: {
+      name: '{turkey:p}sallad med sötpotatis och {feta:l}', time: 30, yt: 'sallad sötpotatis feta recept',
+      items: [['turkey', 130], ['sweetPotato', 200], ['lettuce', 80], ['feta', 25], ['oliveOil', 5]],
+      steps: ['Rosta {sweetPotato} i tärningar i ugnen på 200 °C i 20 minuter.', 'Stek {turkey} 5–6 minuter per sida och skär i skivor.', 'Blanda {lettuce} med sötpotatisen och {turkey}.', 'Smula över {feta} och ringla över {oliveOil}.'],
+      tip: 'Rosta en hel plåt sötpotatis – räcker till flera måltider.',
+    },
+    dinner: {
+      name: 'Krämig pasta med {salmon:l} och spenat', time: 20, yt: 'laxpasta spenat recept',
+      items: [['salmon', 120], ['pasta', 75], ['spinach', 80], ['quark', 60], ['onion', 30]],
+      steps: ['Koka {pasta}.', 'Stek {salmon} i bitar 4–5 minuter och lägg åt sidan.', 'Fräs hackad {onion}, tillsätt {spinach} och låt sjunka ihop.', 'Sänk värmen, rör ner {quark} med citron, salt och peppar (låt inte koka), och vänd ner pastan och {salmon}.'],
+      tip: 'Kvarg ska inte koka – då skär den sig. Ta pannan av värmen först.',
+    },
+    snack: {
+      name: 'Chiapudding med bär', time: 5, yt: 'chiapudding recept',
+      items: [['milk', 200], ['chia', 25], ['blueberries', 80], ['honey', 5]],
+      steps: ['Rör ihop {chia}, {milk} och {honey} i en burk.', 'Vänta 5 minuter och rör om igen (annars klumpar det sig).', 'Låt stå i kylen minst 2 timmar eller över natten. Toppa med {blueberries}.'],
+      tip: 'Gör puddingen kvällen innan.',
+    },
+  },
+  {
+    theme: 'Lugn söndag',
+    breakfast: {
+      name: 'Müslibowl med {skyr:l} och äpple', time: 5, yt: 'skyr bowl äpple frukost',
+      items: [['skyr', 250], ['oats', 40], ['apple', 100], ['walnuts', 10], ['honey', 5]],
+      steps: ['Häll {skyr} i en skål.', 'Tärna {apple} och lägg på tillsammans med {oats} och hackade {walnuts}.', 'Ringla över {honey} och strö över kanel.'],
+      tip: 'Rosta havregrynen i torr panna för en knaprig müsli utan socker.',
+    },
+    lunch: {
+      name: 'Tacowrap med {turkeyMince:l}', time: 15, yt: 'taco wrap recept',
+      items: [['tortilla', 80], ['turkeyMince', 120], ['lettuce', 50], ['tomato', 80], ['pepper', 50], ['avocado', 30]],
+      steps: ['Bryn {turkeyMince} med tacokrydda och en skvätt vatten.', 'Hacka {lettuce}, {tomato} och {pepper} och mosa {avocado}.', 'Fyll {tortilla} med färsen och grönsakerna och rulla ihop.'],
+      tip: 'Kalkonfärs är magrare än nötfärs men lika god i tacos.',
+    },
+    dinner: {
+      name: 'Ugnsbakad {cod:l} med potatismos och broccoli', time: 30, yt: 'ugnsbakad torsk potatismos recept',
+      items: [['cod', 180], ['potato', 300], ['milk', 50], ['broccoli', 120], ['oliveOil', 10]],
+      steps: ['Sätt ugnen på 200 °C.', 'Koka {potato} mjuk och mosa med varm {milk}, salt och hälften av {oliveOil}.', 'Lägg {cod} i en form, ringla över resten av {oliveOil}, krydda med citron och dill och baka 12–15 minuter.', 'Ångkoka {broccoli} och servera allt tillsammans.'],
+      tip: 'Hemgjort potatismos med olivolja i stället för smör.',
+    },
+    snack: {
+      name: '{cottage:t} med blåbär och mandlar', time: 2, yt: 'keso blåbär mellanmål',
+      items: [['cottage', 150], ['blueberries', 80], ['almonds', 10]],
+      steps: ['Lägg {cottage} i en skål och toppa med {blueberries} och hackade {almonds}.'],
+      tip: 'Ett proteinrikt kvällsmål som mättar länge.',
+    },
+  },
+]
+
+const WEEKS = [DAYS, DAYS_W2]
+
+// Extra mellanmål för kunder med mycket högt energibehov
+const EXTRA_SNACK = [
+  {
+    name: 'Mackor med jordnötssmör och ett glas {milk:l}', time: 3,
+    items: [['ryeBread', 70], ['peanutButter', 15], ['milk', 250]],
+    steps: ['Bred {peanutButter} på {ryeBread}.', 'Drick ett stort glas {milk} till.'],
+    tip: 'Enkelt sätt att få i sig mer energi när kalorimålet är högt.',
+  },
+  {
+    name: 'Havreshake med banan', time: 3,
+    items: [['oats', 50], ['banana', 100], ['milk', 300]],
+    steps: ['Mixa {oats}, {banana} och {milk} i 30–40 sekunder.', 'Drick direkt eller ta med i en flaska.'],
+    tip: 'Flytande kalorier är lättare att få i sig när man har svårt att äta mer.',
+  },
+]
+
 const MEAL_KEYS = [
   ['breakfast', 'Frukost', '🍳'],
   ['lunch', 'Lunch', '🥗'],
@@ -308,7 +519,8 @@ export function swapsFor(data = {}) {
   return resolve
 }
 
-const round5 = (g) => Math.max(5, Math.round(g / 5) * 5)
+// Små mängder (olja, nötter, frön) avrundas till hela gram, större till närmaste 5 g
+const roundGrams = (g) => (g < 30 ? Math.max(3, Math.round(g)) : Math.round(g / 5) * 5)
 
 function macros(key, grams) {
   const f = FOODS[key]
@@ -326,9 +538,10 @@ function fillText(text, resolve) {
   return text
     // [[nyckel|text om ingrediensen inte bytts|text om den bytts]]
     .replace(/\[\[(\w+)\|([^|\]]*)\|([^\]]*)\]\]/g, (_, key, same, swapped) => (resolve(key) === key ? same : swapped))
-    .replace(/\{(\w+)(:t|:l)?\}/g, (_, key, mode) => {
+    .replace(/\{(\w+)(:t|:l|:p)?\}/g, (_, key, mode) => {
       const f = FOODS[resolve(key)] || FOODS[key]
       if (!f) return key
+      if (mode === ':p') return f.prefix || f.title || f.name
       if (mode === ':t') return f.title || f.name
       if (mode === ':l') return (f.title || f.name).toLowerCase()
       return f.short || f.name.toLowerCase()
@@ -354,7 +567,7 @@ function householdMeasure(key, grams) {
  * separat per dag så att dagens totala protein, kolhydrater och fett hamnar så nära
  * kundens mål som möjligt. Grönsaker har fast mängd.
  */
-export function buildWeekPlan(targets, data = {}) {
+export function buildWeekPlan(targets, data = {}, weekIndex = 0) {
   const resolve = swapsFor(data)
   const T = {
     kcal: Number(targets?.targetCalories) || 2000,
@@ -363,10 +576,13 @@ export function buildWeekPlan(targets, data = {}) {
     f: Number(targets?.fat) || 65,
   }
 
-  return DAYS.map((day, idx) => {
+  const days = WEEKS[weekIndex] || DAYS
+  return days.map((day, idx) => {
     // Basmängder med byten
-    const meals = MEAL_KEYS.map(([key, label, emoji]) => {
-      const r = day[key]
+    // Mycket högt kalorimål (över 3 200 kcal): ett extra mellanmål så att portionerna inte blir orimligt stora
+    const mealKeys = T.kcal > 3200 ? [...MEAL_KEYS, ['extra', 'Extra mellanmål', '🥪']] : MEAL_KEYS
+    const meals = mealKeys.map(([key, label, emoji]) => {
+      const r = key === 'extra' ? EXTRA_SNACK[weekIndex % 2] : day[key]
       return { key, label, emoji, recipe: r, items: r.items.map(([food, g]) => ({ food: resolve(food), base: g })) }
     })
 
@@ -377,7 +593,7 @@ export function buildWeekPlan(targets, data = {}) {
     // Hitta skalfaktorer för proteinkällor, kolhydratkällor och fettkällor så att dagens
     // protein, kolhydrater, fett och kalorier hamnar så nära målen som möjligt (inom rimliga gränser).
     const roles = ['protein', 'carb', 'fat']
-    const bounds = { protein: [0.3, 3], carb: [0.3, 3.5], fat: [0.1, 3] }
+    const bounds = { protein: [0.3, 3.5], carb: [0.3, 4.5], fat: [0.1, 3.5] }
     const err = (x) => {
       const tot = roles.reduce((acc, r, i) => add(acc, scale(byRole[r], x[i])), byRole.veg)
       return ((tot.p - T.p) / T.p) ** 2 + ((tot.c - T.c) / Math.max(T.c, 30)) ** 2 + ((tot.f - T.f) / T.f) ** 2 + 2 * ((tot.kcal - T.kcal) / T.kcal) ** 2
@@ -407,7 +623,7 @@ export function buildWeekPlan(targets, data = {}) {
         const food = FOODS[it.food]
         let grams = it.base * factor[food.role]
         if (food.unit) grams = Math.max(1, Math.round(grams / food.unit)) * food.unit
-        else grams = round5(grams)
+        else grams = roundGrams(grams)
         const mac = macros(it.food, grams)
         total = add(total, mac)
         return { key: it.food, name: food.name, grams, measure: householdMeasure(it.food, grams), group: food.group }
@@ -419,12 +635,13 @@ export function buildWeekPlan(targets, data = {}) {
         time: m.recipe.time,
         steps: m.recipe.steps.map(s => fillText(s, resolve)),
         tip: fillText(m.recipe.tip, resolve),
+        videoUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${fillText(m.recipe.name, resolve)} recept`)}`,
         ingredients,
         total: roundMacros(total),
       }
     })
 
-    return { day: idx + 1, theme: day.theme, meals: builtMeals, total: roundMacros(dayTotal), target: T }
+    return { day: weekIndex * 7 + idx + 1, theme: day.theme, meals: builtMeals, total: roundMacros(dayTotal), target: T }
   })
 }
 
