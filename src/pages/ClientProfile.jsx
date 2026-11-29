@@ -4089,6 +4089,70 @@ const tricepsPushdownEx = {
           [['Hela kroppen', 'Roddmaskinen använder ben, rygg och armar samtidigt.'], ['Hjärta och lungor', 'Pulsen höjs lugnt inför passet.'], ['Leder', 'Ledvätskan värms upp och rörligheten ökar.']]),
         sets: 1, reps: warmMin, rest: '–', zone: 'Uppvärmning', isWarmup: true,
       }
+  // ── Stretch efter passet: 2 stretchövningar för dagens muskler (1 vid 30/45 min) ──
+  const st = (id, gifPath, name, name_en, primary, ytQuery, instructions, tips, note, musclesSv, reps = '2 × 30 sek') => ({
+    ...mk(id, gifPath, name, name_en, primary, ytQuery, instructions, tips, note, musclesSv),
+    equipment: 'kroppsvikt', sets: 2, reps, rest: '–', zone: 'Stretch', isStretch: true,
+  })
+  const STRETCH = {
+    childPose: st('stretch/child-pose', 'lats/kneeling-lat-stretch.gif', 'Barnets position – ryggstretch', 'Barnets position (ryggstretch)', ['lats', 'lower back'], 'childs pose stretch rygg',
+      ['Sätt dig på knä och sänk rumpan mot hälarna.', 'Sträck armarna långt fram i golvet och sänk pannan mot golvet.', 'Andas djupt in mot ryggen och slappna av på utandningen.', 'Gå med händerna åt ena sidan för att stretcha sidan av ryggen extra.'],
+      ['Tryck lätt händerna mot golvet för mer stretch i latsen.', 'Ont i knäna? Lägg en kudde mellan rumpa och hälar.'],
+      'Lugnar ner kroppen efter passet och sträcker ut hela ryggen, latsen och axlarna.',
+      [['Latissimus dorsi', 'Sträcks när armarna är långt fram.'], ['Ländryggen (ryggresare)', 'Slappnar av och förlängs.'], ['Axlar', 'Får en mjuk stretch.']], '2 × 30–45 sek'),
+    kneeToChest: st('stretch/knee-to-chest', 'glutes/hug-keens-to-chest.gif', 'Knä mot bröstet – ben- och sätesstretch', 'Knä mot bröstet', ['glutes', 'hamstrings'], 'knee to chest stretch',
+      ['Ligg på rygg med raka ben.', 'Dra ett knä mot bröstet med båda händerna (eller båda knäna samtidigt som i demon).', 'Håll det andra benet rakt mot golvet.', 'Håll 30 sekunder och byt ben.'],
+      ['Håll huvudet och axlarna avslappnade mot golvet.', 'Dra lugnt – inte ryckigt.'],
+      'Sträcker säte, baksida lår och ländrygg efter tunga benövningar.',
+      [['Sätesmuskeln (gluteus maximus)', 'Huvudmålet.'], ['Baksida lår', 'Sträcks lätt.'], ['Ländryggen', 'Slappnar av.']], '2 × 30 sek / ben'),
+    hipFlexor: st('stretch/kneeling-hip-flexor', 'glutes/exercise-ball-hip-flexor-stretch.gif', 'Höftböjarstretch i utfall', 'Höftböjarstretch i utfall', ['hip flexors', 'quadriceps'], 'kneeling hip flexor stretch',
+      ['Ställ dig i ett utfall med bakre knät i golvet (lägg en matta eller handduk under).', 'Främre knät ovanför foten, händerna på främre knät.', 'Spänn sätet på bakre benet och skjut höften försiktigt framåt.', 'Håll 30 sekunder och byt sida. En pilatesboll som i demon är valfri.'],
+      ['Håll överkroppen upprätt – luta inte framåt.', 'Du ska känna stretchen framtill i höften på bakre benet.'],
+      'Öppnar upp höften efter knäböj och lång tids sittande – bra för hållningen och ländryggen.',
+      [['Höftböjare (iliopsoas)', 'Huvudmålet – blir ofta stela av sittande.'], ['Framsida lår (rectus femoris)', 'Sträcks på bakre benet.']], '2 × 30 sek / sida'),
+    seatedTwist: st('stretch/seated-twist', 'glutes/seated-glute-stretch.gif', 'Sittande höft- och sätesstretch med vridning', 'Sittande höftstretch med vridning', ['glutes', 'obliques'], 'seated spinal twist stretch',
+      ['Sitt med raka ben och korsa höger fot över vänster knä.', 'Krama knät med vänster arm och stöd höger hand i golvet bakom dig.', 'Vrid överkroppen lugnt åt höger och sitt rak i ryggen.', 'Håll 30 sekunder och byt sida.'],
+      ['Väx på längden genom ryggen innan du vrider.', 'Andas lugnt – vrid lite mer på varje utandning.'],
+      'Sträcker säte, höft och sidan av ryggen och ger rörlighet i bröstryggen.',
+      [['Sätesmuskeln och piriformis', 'Sträcks i höften.'], ['Sneda magmusklerna och ryggen', 'Sträcks i vridningen.']], '2 × 30 sek / sida'),
+    tricepsOverhead: st('stretch/triceps-overhead', 'triceps/overhead-triceps-stretch.gif', 'Tricepsstretch över huvudet', 'Tricepsstretch', ['triceps', 'lats'], 'triceps stretch overhead',
+      ['Lyft ena armen och böj armbågen så att handen hamnar bakom nacken.', 'Ta tag i armbågen med andra handen och dra den försiktigt bakåt och inåt.', 'Håll 30 sekunder och byt arm.', 'Variant: lägg armbågarna på en låda eller bänk och sjunk ner med bröstet (som på knä).'],
+      ['Håll huvudet rakt – tryck inte ner det.', 'Stå stadigt och spänn magen lätt.'],
+      'Sträcker triceps och latsen efter pressövningar så att armbågar och axlar känns lösare.',
+      [['Triceps', 'Huvudmålet – särskilt långa huvudet.'], ['Latissimus dorsi', 'Sträcks lätt på sidan.']], '2 × 30 sek / arm'),
+    chestStretch: st('stretch/chest-shoulder', 'pectorals/chest-and-front-of-shoulder-stretch.gif', 'Bröst- och axelstretch', 'Bröst- och axelstretch', ['pectorals', 'front delts'], 'chest stretch doorway',
+      ['Håll en stång, handduk eller ett band med brett grepp framför kroppen.', 'Lyft armarna upp över huvudet och för dem lugnt bakåt tills du känner stretch i bröstet.', 'Alternativ: ställ dig i en dörröppning med underarmarna mot karmen och luta dig framåt.', 'Håll 30 sekunder.'],
+      ['Svanka inte – spänn magen lätt.', 'Gå bara så långt att det känns behagligt i axlarna.'],
+      'Öppnar upp bröstet och framsidan av axlarna efter press och ger bättre hållning.',
+      [['Stora bröstmuskeln', 'Huvudmålet.'], ['Främre axeln', 'Sträcks samtidigt.'], ['Biceps', 'Sträcks lätt med raka armar.']], '2 × 30 sek'),
+    rearDelt: st('stretch/rear-delt', 'delts/rear-deltoid-stretch.gif', 'Axelstretch över bröstet', 'Axelstretch över bröstet', ['rear delts'], 'cross body shoulder stretch',
+      ['För ena armen rakt över bröstet.', 'Håll den med andra armen strax ovanför armbågen och dra den närmare kroppen.', 'Håll axeln nere – dra inte upp den mot örat.', 'Håll 30 sekunder och byt arm.'],
+      ['Vrid inte överkroppen – armen ska röra sig, inte kroppen.', 'Andas lugnt.'],
+      'Sträcker bakre axeln och övre ryggen efter axelpasset.',
+      [['Bakre axeln', 'Huvudmålet.'], ['Övre ryggen (rhomboideus)', 'Sträcks lätt.']], '2 × 30 sek / arm'),
+    bicepsWrist: st('stretch/biceps-forearm', 'forearms/side-wrist-pull-stretch.gif', 'Biceps- och underarmsstretch', 'Biceps- och underarmsstretch', ['biceps', 'forearms'], 'biceps forearm stretch',
+      ['Sträck ut ena armen rakt fram med handflatan uppåt.', 'Dra fingrarna försiktigt nedåt och bakåt med andra handen.', 'Håll armen helt rak för att känna stretchen upp mot biceps.', 'Håll 30 sekunder och byt arm.'],
+      ['Lås inte armbågen hårt – rak men mjuk.', 'Dra lugnt, det ska inte göra ont i handleden.'],
+      'Sträcker underarmar och biceps efter curlövningar och minskar risken för stela armbågar.',
+      [['Underarmens böjmuskler', 'Huvudmålet.'], ['Biceps', 'Sträcks med rak arm.']], '2 × 30 sek / arm'),
+    sideStretch: st('stretch/standing-side', 'lats/standing-lateral-stretch.gif', 'Stående sidostretch', 'Stående sidostretch', ['obliques', 'lats'], 'standing side stretch',
+      ['Stå med fötterna höftbrett.', 'Sträck ena armen upp över huvudet.', 'Luta överkroppen lugnt åt motsatt sida.', 'Håll 30 sekunder och byt sida.'],
+      ['Luta rakt åt sidan – inte framåt.', 'Håll höfterna stilla.'],
+      'Sträcker sidan av magen och ryggen efter magövningar.',
+      [['Sneda magmusklerna', 'Huvudmålet.'], ['Latissimus dorsi', 'Sträcks på den lyfta sidan.']], '2 × 30 sek / sida'),
+  }
+  const STRETCH_BY_SPLIT = {
+    chest: ['chestStretch', 'tricepsOverhead'],
+    back: ['childPose', 'seatedTwist'],
+    legs_full: ['kneeToChest', 'hipFlexor'],
+    triceps: ['tricepsOverhead', 'chestStretch'],
+    biceps_abs: ['bicepsWrist', 'sideStretch'],
+    biceps: ['bicepsWrist', 'childPose'],
+    shoulders: ['rearDelt', 'chestStretch'],
+    full_body: ['childPose', 'hipFlexor'],
+  }
+  const stretchCount = shortMin ? 1 : 2
+
   ;[0, 1].forEach(w => {
     weeks[w].forEach((day, i) => {
       if (!day || day.splitType === 'rest' || !Array.isArray(day.exercises) || !day.exercises.length) return
@@ -4123,6 +4187,7 @@ const tricepsPushdownEx = {
         ...day,
         planText: (day.planText || 'Uppvärmning 8 min → huvudpass ca 45 min → stretch 5 min').replace(/Uppvärmning [\d–-]+ min/, `Uppvärmning ${warmMin}`),
         warmup: [{ ...WARMUP, week: w + 1 }, ramp],
+        stretch: (STRETCH_BY_SPLIT[day.splitType] || ['childPose', 'hipFlexor']).slice(0, stretchCount).map(k => ({ ...STRETCH[k], week: w + 1 })),
       }
     })
   })
@@ -4995,6 +5060,52 @@ function ClientProfile() {
                   </div>
 
                   {/* Section 2b: EGNA EXTRAÖVNINGAR (efter 60 min) */}
+                  {/* Section 3: STRETCH */}
+                  {(currentDay.stretch || []).length > 0 && (
+                  <div style={{ marginBottom: '35px' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: '900', textTransform: 'uppercase', borderLeft: '4px solid #0ea5e9', paddingLeft: '10px', color: '#111827', marginBottom: '6px' }}>
+                      Stretch <span style={{ fontSize: '0.72rem', color: '#6b7280', textTransform: 'none', fontWeight: 'normal', marginLeft: '8px' }}>(Klicka på en rad för video och instruktioner)</span>
+                    </h3>
+                    <p style={{ margin: '0 0 12px', fontSize: '0.85rem', color: '#4b5563' }}>
+                      Avsluta passet med stretch medan musklerna är varma. Andas lugnt och håll stretchen utan att gunga – det ska kännas skönt, inte göra ont.
+                    </p>
+                    <div style={{ overflowX: 'auto' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'left' }}>
+                        <thead>
+                          <tr style={{ background: '#f0f9ff', borderBottom: '2px solid #bae6fd' }}>
+                            <th style={{ padding: '12px 16px', fontWeight: 'bold' }}>Stretch</th>
+                            <th style={{ padding: '12px 16px', fontWeight: 'bold', width: '150px' }}>Tid</th>
+                            <th style={{ padding: '12px 16px', fontWeight: 'bold' }}>Varför</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {currentDay.stretch.map((ex, idx) => (
+                            <tr
+                              key={'stretch' + idx}
+                              onClick={() => setSelectedEx({
+                                ...ex,
+                                name: ex.name_en || ex.name,
+                                gifUrl: ex.images?.classic?.start || ex.gifUrl,
+                                instructions: ex.instructions || ['Utför kontrollerat.'],
+                                youtubeUrl: ex.youtubeUrl || ''
+                              })}
+                              style={{ borderBottom: '1px solid #e5e7eb', cursor: 'pointer' }}
+                              className="pt-table-row stretch-row"
+                            >
+                              <td style={{ padding: '12px 16px', fontWeight: 'bold', color: '#1f2937' }}>
+                                <span style={{ color: '#0ea5e9', marginRight: '8px' }}>🧘</span>
+                                <span style={{ borderBottom: '1px dashed #0ea5e9' }}>{ex.name}</span>
+                              </td>
+                              <td style={{ padding: '12px 16px' }}>{ex.reps}</td>
+                              <td style={{ padding: '12px 16px', color: '#4b5563' }}>{ex.note}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  )}
+
                   <CustomExtras durationMin={currentDay.durationMin} key={`mf_extra_${getExtrasUserKey()}_w${activeWeek}_d${currentDay.day}`} storageKey={`mf_extra_${getExtrasUserKey()}_w${activeWeek}_d${currentDay.day}`} />
 
                   {/* Section 3: KOMMENTAR */}
