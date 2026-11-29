@@ -1581,10 +1581,10 @@ function Apply() {
                               )}
                               <br />
                               {language === 'fa'
-                                ? `پروتئین ${metrics.proteinPerKg} گرم به ازای هر کیلو (وزن مرجع ${metrics.refWeight} کیلو)`
+                                ? `پروتئین ۱٫۸ گرم × ${metrics.weightUsed} کیلو = ${metrics.protein} گرم · چربی ۰٫۹ گرم × ${metrics.weightUsed} کیلو = ${metrics.fat} گرم · کربوهیدرات = بقیه کالری‌ها`
                                 : language === 'en'
-                                  ? `Protein ${metrics.proteinPerKg} g per kg (reference weight ${metrics.refWeight} kg)`
-                                  : `Protein ${String(metrics.proteinPerKg).replace('.', ',')} g per kg (referensvikt ${metrics.refWeight} kg)`}
+                                  ? `Protein 1.8 g × ${metrics.weightUsed} kg = ${metrics.protein} g · Fat 0.9 g × ${metrics.weightUsed} kg = ${metrics.fat} g · Carbs = remaining calories`
+                                  : `Protein 1,8 g × ${metrics.weightUsed} kg = ${metrics.protein} g · Fett 0,9 g × ${metrics.weightUsed} kg = ${metrics.fat} g · Kolhydrater = resten av kalorierna`}
                             </p>
 
                             {/* Macro Breakdown Rows */}

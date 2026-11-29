@@ -19,6 +19,7 @@ import {
 import BodyTransformation from '../components/BodyTransformation'
 import CustomExtras from '../components/CustomExtras'
 import RestDayCard from '../components/RestDayCard'
+import MealPlanWeek from '../components/MealPlanWeek'
 import { computeNutrition } from '../utils/nutrition'
 import './ClientProfile.css'
 
@@ -4216,156 +4217,6 @@ const tricepsPushdownEx = {
   return { week1: weeks[0], week2: weeks[1], split }
 }
 
-// ─── Meal Plan Generator & Templates ─────────────────────────────────────────
-const MEAL_TEMPLATES = {
-  Viktnedgång: [
-    {
-      breakfast: { name: 'Äggröra med spenat & fullkornsrostat bröd', protein: 28, carbs: 32, fat: 14 },
-      lunch:     { name: 'Kycklingfilé med quinoa & grönsaker', protein: 45, carbs: 40, fat: 12 },
-      dinner:    { name: 'Lax med broccoli & sötpotatis', protein: 38, carbs: 35, fat: 18 },
-      snack:     { name: 'Kvarg 2% med bär & valnötter', protein: 20, carbs: 15, fat: 8 },
-    },
-    {
-      breakfast: { name: 'Proteinpannkaka med blåbär', protein: 30, carbs: 28, fat: 10 },
-      lunch:     { name: 'Tonfisksallad med avokado & råg-knäckebröd', protein: 35, carbs: 22, fat: 16 },
-      dinner:    { name: 'Turkisk-inspirerad kycklinggryta med blomkål-ris', protein: 42, carbs: 30, fat: 14 },
-      snack:     { name: 'Äpple med jordnötssmör (2 msk)', protein: 8, carbs: 28, fat: 16 },
-    },
-    {
-      breakfast: { name: 'Smoothiebowl: skyr, spenat, banan & linfrön', protein: 22, carbs: 34, fat: 6 },
-      lunch:     { name: 'Kalkonlindad fylld zucchini med sallad', protein: 38, carbs: 18, fat: 12 },
-      dinner:    { name: 'Ugnsbakad torskfilé med kokt potatis (150g) & sparris', protein: 34, carbs: 26, fat: 8 },
-      snack:     { name: 'Morotsstavar med hummus (3 msk)', protein: 6, carbs: 20, fat: 10 },
-    },
-    {
-      breakfast: { name: 'Havregrynsgröt med chiafrön, sojamjölk & hallon', protein: 14, carbs: 48, fat: 8 },
-      lunch:     { name: 'Nötfärsbiffar (5% fett) med ugnsbakade rotfrukter', protein: 40, carbs: 32, fat: 14 },
-      dinner:    { name: 'Wok med kycklingstrimlor, pak choi & risnudlar (150g tillagad)', protein: 44, carbs: 38, fat: 10 },
-      snack:     { name: 'Keso (150g) med skivad kiwi', protein: 18, carbs: 16, fat: 4 },
-    },
-    {
-      breakfast: { name: '2 kokta ägg + 1 skiva knäckebröd med kalkonskiva', protein: 18, carbs: 14, fat: 12 },
-      lunch:     { name: 'Sallad med räkor, edamamebönor & mango-vinaigrette', protein: 32, carbs: 24, fat: 8 },
-      dinner:    { name: 'Ugnsstekt fläskfilé med ugnsbakad rotselleri', protein: 38, carbs: 20, fat: 14 },
-      snack:     { name: 'Mandel (20g) + clementin', protein: 5, carbs: 12, fat: 11 },
-    },
-    {
-      breakfast: { name: 'Keso-smoothie med jordgubbar & lite havregryn', protein: 22, carbs: 28, fat: 5 },
-      lunch:     { name: 'Bönsallad med fetaost (10%), tomat & gurka', protein: 20, carbs: 34, fat: 12 },
-      dinner:    { name: 'Kycklingburgare i salladsblad med sötpotatischips', protein: 36, carbs: 30, fat: 10 },
-      snack:     { name: 'Proteinshake med water & en näve bär', protein: 26, carbs: 6, fat: 2 },
-    },
-    {
-      breakfast: { name: 'Omelett på 1 helt ägg & 3 äggvitor med sparris', protein: 24, carbs: 8, fat: 7 },
-      lunch:     { name: 'Ugnsbakad lax med stuvad spenat', protein: 30, carbs: 12, fat: 22 },
-      dinner:    { name: 'Nötköttstrimlor med sparris, svamp & ris (100g tillagad)', protein: 38, carbs: 26, fat: 12 },
-      snack:     { name: 'Kvarg med frysta bär', protein: 18, carbs: 12, fat: 2 },
-    },
-  ],
-  Viktuppgång: [
-    {
-      breakfast: { name: 'Havregrynsgröt med 2 msk jordnötssmör, banan & helmjölk', protein: 26, carbs: 78, fat: 28 },
-      lunch:     { name: 'Stekt kyckling med ris (300g tillagad) & avokado (1 st)', protein: 52, carbs: 74, fat: 24 },
-      dinner:    { name: 'Laxfilé med ugnsbakad potatis (300g) & gräddfilssås', protein: 48, carbs: 64, fat: 32 },
-      snack:     { name: 'Gainer shake (mjölk, banan, havre, proteinpulver)', protein: 44, carbs: 85, fat: 16 },
-    },
-    {
-      breakfast: { name: 'Omelett (3 ägg) med ost, skinka & 2 skivor surdegsbröd', protein: 38, carbs: 44, fat: 24 },
-      lunch:     { name: 'Köttfärssås (nötfärs 10%) med spaghetti (350g tillagad)', protein: 46, carbs: 80, fat: 20 },
-      dinner:    { name: 'Ugnsbakad kycklingklubba med potatisgratäng', protein: 42, carbs: 54, fat: 26 },
-      snack:     { name: 'Kvarg med granola (100g), nötter & honung', protein: 24, carbs: 68, fat: 18 },
-    },
-    {
-      breakfast: { name: 'Grekisk yoghurt med torkad frukt, pumpakärnor & sirap', protein: 20, carbs: 84, fat: 22 },
-      lunch:     { name: 'Kebabtallrik med ris, tzatzikisås & sallad', protein: 44, carbs: 76, fat: 28 },
-      dinner:    { name: 'Grillad ryggbiff med strips & hemslagen bea', protein: 50, carbs: 62, fat: 38 },
-      snack:     { name: 'Cashewnötter (50g) + torkade aprikoser', protein: 10, carbs: 36, fat: 22 },
-    },
-    {
-      breakfast: { name: 'Smörgåsar (3 st) med stekt ägg, ost, skinka & smör', protein: 32, carbs: 58, fat: 26 },
-      lunch:     { name: 'Stekt lax med pesto-pasta (350g tillagad)', protein: 48, carbs: 82, fat: 34 },
-      dinner:    { name: 'Chili con carne med ris, nachochips & gräddfil', protein: 46, carbs: 88, fat: 28 },
-      snack:     { name: 'Jordnötssmörs-macka (2 st) + 1 glas helmjölk', protein: 24, carbs: 62, fat: 32 },
-    },
-    {
-      breakfast: { name: 'Frukost-burrito: ägg, ost, skinka, salsasås i tortilla', protein: 34, carbs: 46, fat: 20 },
-      lunch:     { name: 'Strimlad kalkon med couscous & rostade grönsaker (400g)', protein: 46, carbs: 62, fat: 16 },
-      dinner:    { name: 'Hemmagjord pizza med kycklingbröst, mozzarella & spenat', protein: 50, carbs: 76, fat: 24 },
-      snack:     { name: 'Mjölk 3dl + 2 ägg hardkokta + banan', protein: 28, carbs: 36, fat: 14 },
-    },
-    {
-      breakfast: { name: 'Granola (150g) med grek. yoghurt, nötter & honung', protein: 22, carbs: 72, fat: 20 },
-      lunch:     { name: 'Kycklings-ramen med ägg, bambuskott & miso-buljong', protein: 48, carbs: 60, fat: 18 },
-      dinner:    { name: 'Biff med bearnaisesås, grillad sparris & bakad potatis', protein: 56, carbs: 54, fat: 34 },
-      snack:     { name: '3 risskivor med jordnötssmör + proteindryck', protein: 32, carbs: 58, fat: 18 },
-    },
-    {
-      breakfast: { name: 'Wafflar (4 st) med skyr, sylt & bananbitar', protein: 26, carbs: 78, fat: 14 },
-      lunch:     { name: 'Nötkötts-gyros med tzatziki, ris & rostad potatis', protein: 50, carbs: 68, fat: 24 },
-      dinner:    { name: 'Pasta med lax, grädde & dill (400g pasta kokt)', protein: 52, carbs: 80, fat: 28 },
-      snack:     { name: 'Mass-shake: jordgubbsmjölk, havre, proteinpulver, cashew', protein: 38, carbs: 74, fat: 16 },
-    },
-  ],
-  Bibehålla: [
-    {
-      breakfast: { name: 'Grek. yoghurt med granola, blåbär & chiafrön', protein: 20, carbs: 42, fat: 10 },
-      lunch:     { name: 'Kycklingfilé med bulgur & rostad broccoli', protein: 40, carbs: 46, fat: 12 },
-      dinner:    { name: 'Torsk med ångad potatis & smörsaftsås', protein: 36, carbs: 38, fat: 14 },
-      snack:     { name: 'Blandade nötter (30g) + äpple', protein: 8, carbs: 24, fat: 16 },
-    },
-    {
-      breakfast: { name: 'Havrefrukost med mandelmjölk, banan & kanel', protein: 14, carbs: 56, fat: 8 },
-      lunch:     { name: 'Laxsallad med avokado, ruccola & citrondressing', protein: 36, carbs: 20, fat: 22 },
-      dinner:    { name: 'Hel kyckling i ugnen med rotfrukter & örter', protein: 44, carbs: 42, fat: 16 },
-      snack:     { name: 'Skyr 200g med hallon', protein: 18, carbs: 18, fat: 2 },
-    },
-    {
-      breakfast: { name: 'Smoothiebowl: açaí, banan, granola & kokosflingor', protein: 12, carbs: 52, fat: 14 },
-      lunch:     { name: 'Kycklingwrap med guacamole, paprika & sallad', protein: 38, carbs: 40, fat: 14 },
-      dinner:    { name: 'Laxfilé med soja-glasyr, ångat ris & edamamebönor', protein: 40, carbs: 46, fat: 18 },
-      snack:     { name: 'Proteinbar + en apelsin', protein: 20, carbs: 30, fat: 8 },
-    },
-    {
-      breakfast: { name: 'Äggröra med 3 ägg, tomater & fullkornsbröd (2 sk)', protein: 24, carbs: 34, fat: 14 },
-      lunch:     { name: 'Haloumi-sallad med quinoa, oliv & mintdressing', protein: 28, carbs: 40, fat: 20 },
-      dinner:    { name: 'Pasta med tomatsås, basilika & parmesanost', protein: 28, carbs: 62, fat: 14 },
-      snack:     { name: 'Kvarg med kakao & jordgubbsjam', protein: 18, carbs: 20, fat: 4 },
-    },
-    {
-      breakfast: { name: 'Knäckebröd (4 st) med keso, avokado & tomat', protein: 18, carbs: 38, fat: 12 },
-      lunch:     { name: 'Räkor med vitlöksquinoa & blandad sallad', protein: 32, carbs: 40, fat: 10 },
-      dinner:    { name: 'Kycklingsoppa med nudlar, ingefära & pak choi', protein: 40, carbs: 44, fat: 10 },
-      snack:     { name: 'Ägg (2 st) + ruccola + olivolja + parmesancracker', protein: 16, carbs: 10, fat: 14 },
-    },
-    {
-      breakfast: { name: 'Pancakes (3 st) med blåbärssylt & skyr', protein: 20, carbs: 48, fat: 8 },
-      lunch:     { name: 'Bönröra med pitabröd, riven morot & babyspenat', protein: 24, carbs: 48, fat: 8 },
-      dinner:    { name: 'Tilapia med citron-örtbakad zucchini & bulgur', protein: 38, carbs: 42, fat: 10 },
-      snack:     { name: 'Banan + 1 msk mandel smör + proteinshake', protein: 22, carbs: 34, fat: 10 },
-    },
-    {
-      breakfast: { name: 'Frukostsmoothie: spenat, ananas, grek. yoghurt, honung', protein: 16, carbs: 46, fat: 4 },
-      lunch:     { name: 'Turkisk-kycklingpilav med gröna ärtor & mynta', protein: 38, carbs: 50, fat: 12 },
-      dinner:    { name: 'Laxburgare med lättrema coleslaw & potatisklyftor', protein: 42, carbs: 50, fat: 18 },
-      snack:     { name: 'Chiafrönspudding med kokosmjölk & mandarinklyftor', protein: 10, carbs: 28, fat: 12 },
-    },
-  ],
-}
-
-function generateMealPlan(weightGoal, targetCalories) {
-  const templates = MEAL_TEMPLATES[weightGoal] || MEAL_TEMPLATES['Bibehålla']
-  const plan = []
-  for (let day = 1; day <= 14; day++) {
-    const template = templates[(day - 1) % 7]
-    const totalProtein = template.breakfast.protein + template.lunch.protein + template.dinner.protein + template.snack.protein
-    const totalCarbs   = template.breakfast.carbs   + template.lunch.carbs   + template.dinner.carbs   + template.snack.carbs
-    const totalFat     = template.breakfast.fat     + template.lunch.fat     + template.dinner.fat     + template.snack.fat
-    const totalCal     = totalProtein * 4 + totalCarbs * 4 + totalFat * 9
-    plan.push({ day, ...template, totalProtein, totalCarbs, totalFat, totalCal })
-  }
-  return plan
-}
-
 // ─── Trial Countdown Component ───────────────────────────────────────────────
 function TrialCountdown({ trialStart }) {
   const start = new Date(trialStart)
@@ -4468,61 +4319,6 @@ function ExerciseCard({ ex, idx }) {
   )
 }
 
-// ─── MealDayCard Component ───────────────────────────────────────────────────
-function MealDayCard({ meal, isToday }) {
-  const [expanded, setExpanded] = useState(isToday)
-
-  return (
-    <div style={{
-      border: isToday ? '2px solid var(--accent-gold)' : '1px solid rgba(255,255,255,0.07)',
-      borderRadius: '12px',
-      background: isToday
-        ? 'linear-gradient(135deg, rgba(184,149,71,0.08) 0%, rgba(184,149,71,0.02) 100%)'
-        : 'rgba(255,255,255,0.02)',
-      overflow: 'hidden',
-    }}>
-      <div
-        style={{ padding: '14px 16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-        onClick={() => setExpanded(p => !p)}
-      >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {isToday && <span style={{ background: 'var(--accent-gold)', color: '#000', fontSize: '0.6rem', fontWeight: 'bold', padding: '2px 8px', borderRadius: '100px' }}>IDAG</span>}
-            <span style={{ color: isToday ? 'var(--text-white)' : 'var(--text-silver)', fontWeight: 'bold', fontSize: '0.88rem' }}>Dag {meal.day}</span>
-          </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '3px' }}>
-            {meal.totalCal} kcal · P: {meal.totalProtein}g · K: {meal.totalCarbs}g · F: {meal.totalFat}g
-          </div>
-        </div>
-        <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{expanded ? '▲' : '▼'}</span>
-      </div>
-
-      {expanded && (
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', padding: '14px 16px' }}>
-          {[
-            { label: '🌅 Frukost', data: meal.breakfast },
-            { label: '☀️ Lunch', data: meal.lunch },
-            { label: '🍽️ Middag', data: meal.dinner },
-            { label: '🥄 Mellanmål', data: meal.snack },
-          ].map(({ label, data }) => (
-            <div key={label} style={{ marginBottom: '12px' }}>
-              <div style={{ fontSize: '0.72rem', color: 'var(--accent-gold)', fontWeight: 'bold', marginBottom: '4px' }}>{label}</div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-white)', marginBottom: '4px', lineHeight: 1.3 }}>{data.name}</div>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.65rem', background: 'rgba(56,189,248,0.1)', color: '#38bdf8', padding: '1px 7px', borderRadius: '100px', border: '1px solid rgba(56,189,248,0.2)' }}>P: {data.protein}g</span>
-                <span style={{ fontSize: '0.65rem', background: 'rgba(16,185,129,0.1)', color: '#10b981', padding: '1px 7px', borderRadius: '100px', border: '1px solid rgba(16,185,129,0.2)' }}>K: {data.carbs}g</span>
-                <span style={{ fontSize: '0.65rem', background: 'rgba(245,158,11,0.1)', color: '#f59e0b', padding: '1px 7px', borderRadius: '100px', border: '1px solid rgba(245,158,11,0.2)' }}>F: {data.fat}g</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-    </div>
-  )
-}
-
-
 // ─── Helper to parse lead message from database ─────────────────────────────
 function parseLeadMessage(message) {
   if (!message) return null;
@@ -4599,7 +4395,6 @@ function ClientProfile() {
   // Sub-states for Program & Meal Dashboard
   const [programData, setProgramData] = useState(null)
   const [program, setProgram] = useState(null)
-  const [mealPlan, setMealPlan] = useState([])
   const [activeSubTab, setActiveSubTab] = useState('workout') // 'workout' | 'meals'
   const [activeWeek, setActiveWeek] = useState(1)
   const [activeDay, setActiveDay] = useState(0)
@@ -4648,10 +4443,6 @@ function ClientProfile() {
             height: data.height,
           });
           setProgram(p);
-
-          const cal = data.calories?.targetCalories || 2000;
-          const meals = generateMealPlan(data.weightGoal || 'Bibehålla', cal);
-          setMealPlan(meals);
         }
       } catch (err) {
         if (err.message && (err.message.includes('401') || err.message.includes('token') || err.message.includes('profil') || err.message.includes('verifiera'))) {
@@ -4694,7 +4485,7 @@ function ClientProfile() {
 
   // Which day of the trial is today?
   const trialStart = programData?.trialStartDate || (profile ? profile.createdAt : new Date().toISOString())
-  const dayOfTrial = Math.min(14, Math.max(1, Math.ceil((Date.now() - new Date(trialStart).getTime()) / (1000 * 60 * 60 * 24)) + 1))
+  const dayOfTrial = Math.min(14, Math.max(1, Math.floor((Date.now() - new Date(trialStart).getTime()) / (1000 * 60 * 60 * 24)) + 1))
 
   const currentWeekData = program ? (activeWeek === 1 ? program.week1 : program.week2) : []
   const currentDay = currentWeekData[activeDay] || null
@@ -4837,7 +4628,7 @@ function ClientProfile() {
           <div style={{ display: 'flex', gap: '8px', margin: '24px 0 20px' }}>
             {[
               { id: 'workout', label: '🏋️ Träningsprogram', desc: '14 dagar' },
-              { id: 'meals', label: '🍽️ Kostschema', desc: '14 dagars matplan' },
+              { id: 'meals', label: '🍽️ Kostschema', desc: 'Veckomeny med recept' },
             ].map(tab => (
               <button
                 key={tab.id}
@@ -5208,50 +4999,7 @@ function ClientProfile() {
           {/* Subtab 2: Meal Plan */}
           {activeSubTab === 'meals' && (
             <div>
-              {/* Daily target card */}
-              {programData?.calories && (
-                <div style={{
-                  background: 'linear-gradient(135deg, rgba(184,149,71,0.08), rgba(16,185,129,0.06))',
-                  border: '1px solid rgba(184,149,71,0.2)',
-                  borderRadius: '14px', padding: '20px 24px',
-                  marginBottom: '20px',
-                }}>
-                  <h3 style={{ color: 'var(--accent-gold)', margin: '0 0 12px 0', fontSize: '1rem', fontWeight: 'bold' }}>
-                    🍽️ Kostschema — Mifflin-St Jeor Beräkning
-                  </h3>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '12px' }}>
-                    <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--accent-gold)' }}>{programData.calories.targetCalories}</div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Dagligt kalorimål (kcal)</div>
-                    </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#38bdf8' }}>{programData.calories.protein}g</div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Protein (1.8g/kg)</div>
-                    </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#10b981' }}>{programData.calories.protein ? programData.calories.carbs : 0}g</div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Kolhydrater</div>
-                    </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#f59e0b' }}>{programData.calories.fat}g</div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Fett (0.9g/kg)</div>
-                    </div>
-                  </div>
-                  <div style={{ marginTop: '12px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    Mål: <strong style={{ color: 'var(--text-white)' }}>{programData.weightGoal}</strong> · Aktivitetsnivå: <strong style={{ color: 'var(--text-white)' }}>{programData.activityLevel}</strong>
-                  </div>
-                </div>
-              )}
-
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '16px', lineHeight: 1.5 }}>
-                Nedan ser du ditt kompletta 14-dagars kostschema med frukost, lunch, middag och mellanmål. Dag {dayOfTrial} är markerat som idag.
-              </p>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {mealPlan.map(meal => (
-                  <MealDayCard key={meal.day} meal={meal} isToday={meal.day === dayOfTrial} />
-                ))}
-              </div>
+              <MealPlanWeek targets={programData?.calories} data={programData} dayOfTrial={dayOfTrial} />
             </div>
           )}
 

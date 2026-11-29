@@ -6,11 +6,9 @@
 // - TDEE: BMR × aktivitetsfaktor (PAL) som kunden valt.
 // - Viktnedgång: −20 % av TDEE (minst 300, högst 750 kcal). Viktuppgång: +10 % (200–400 kcal).
 // - Kalorimålet går aldrig under BMR och aldrig under 1 200 kcal.
-// - Protein: 2,0 g/kg vid viktnedgång, 1,8 vid uppgång, 1,6 vid balans – räknat på
-//   referensvikt (vikten vid BMI 25 om BMI > 27, annars nuvarande vikt).
-// - Fett: 25 % av kalorierna (30 % vid viktuppgång), men inom 0,8–1,2 g per kg referensvikt
-//   (upp till 1,5 g/kg vid viktuppgång så att kolhydraterna inte blir orimligt höga).
-// - Kolhydrater: resterande kalorier.
+// - Protein: 1,8 g per kg kroppsvikt. Fett: 0,9 g per kg kroppsvikt.
+//   Vid BMI över 27 räknas båda på referensvikt (vikten vid BMI 25) så att mängderna inte blir orimligt höga.
+// - Kolhydrater: resterande kalorier = (kalorimål − protein × 4 − fett × 9) ÷ 4.
 // - Förväntad viktförändring: (kalorimål − TDEE) × 7 / 7 700 kg per vecka.
 
 export const PAL = {
@@ -52,10 +50,10 @@ export function computeNutrition({ weight, height, age, gender, activityLevel, w
   const bmi = w / (h / 100) ** 2
   const refWeight = bmi > 27 ? Math.round(25 * (h / 100) ** 2) : w
 
-  const proteinPerKg = weightGoal === 'Viktnedgång' ? 2.0 : weightGoal === 'Viktuppgång' ? 1.8 : 1.6
+  const proteinPerKg = 1.8
+  const fatPerKg = 0.9
   const protein = Math.round(proteinPerKg * refWeight)
-  const gaining = weightGoal === 'Viktuppgång'
-  const fat = Math.round(clamp((targetCalories * (gaining ? 0.3 : 0.25)) / 9, 0.8 * refWeight, (gaining ? 1.5 : 1.2) * refWeight))
+  const fat = Math.round(fatPerKg * refWeight)
   const carbs = Math.max(0, Math.round((targetCalories - protein * 4 - fat * 9) / 4))
 
   return {
@@ -69,6 +67,8 @@ export function computeNutrition({ weight, height, age, gender, activityLevel, w
     carbs,
     refWeight,
     proteinPerKg,
+    fatPerKg,
+    weightUsed: refWeight,
     weeklyChangeKg: Math.round(((effectiveAdjustment * 7) / KCAL_PER_KG) * 100) / 100,
   }
 }
