@@ -45,7 +45,7 @@ function Home() {
             </dl>
           </div>
           <figure className="hero-portrait">
-            <img src="/winter_pt.png" alt={language === 'fa' ? 'علی وفا کنار حمام یخ – Muscle & Focus' : language === 'en' ? 'Ali Wafa at an ice bath – Muscle & Focus' : 'Ali Wafa vid isvaken – Muscle & Focus'} fetchpriority="high" />
+            <img src="/winter_pt.webp" width="472" height="811" alt={language === 'fa' ? 'علی وفا کنار حمام یخ – Muscle & Focus' : language === 'en' ? 'Ali Wafa at an ice bath – Muscle & Focus' : 'Ali Wafa vid isvaken – Muscle & Focus'} fetchpriority="high" />
             <figcaption>
               <strong>Ali Wafa</strong>
               <span>{language === 'fa' ? 'مربی شخصی دارای مجوز' : language === 'en' ? 'Licensed personal trainer' : 'Licensierad personlig tränare'}</span>
@@ -58,12 +58,12 @@ function Home() {
       <section className="trial-strip">
         <div className="container">
           <Link to="/ansok?paket=Gratis%20provperiod%20(14%20dagar)" className="trial-card">
-            <img src="/banner_trainers.png" alt="" className="trial-card-img" loading="lazy" />
+            <img src="/banner_trainers.webp" alt="" className="trial-card-img" loading="lazy" />
             <div className="trial-card-body">
               <h2>{language === 'fa' ? 'دوره آزمایشی رایگان ۲ هفته‌ای را شروع کنید' : language === 'en' ? 'Start your 2-week free trial' : 'Starta din 2-veckors gratis provperiod'}</h2>
               <p>{language === 'fa' ? 'برنامه تمرینی و غذایی شخصی برای دو هفته – رایگان و بدون تعهد.' : language === 'en' ? 'A personal training program and nutrition plan for two weeks – free and with no commitment.' : 'Personligt träningsprogram och kostschema i två veckor – utan kostnad och utan bindning.'}</p>
               <p className="trial-note">
-                <img src="/arbete_pagar.png" alt="" width="18" height="18" />
+                <img src="/arbete_pagar.webp" alt="" width="18" height="16" />
                 {language === 'fa' ? 'این سرویس در حال تکمیل است – اعلام علاقه کنید تا با شما تماس بگیریم.' : language === 'en' ? 'This service is being finalized – register your interest and we will contact you.' : 'Tjänsten färdigställs just nu – anmäl intresse så hör vi av oss.'}
               </p>
             </div>
@@ -162,7 +162,7 @@ function Home() {
 
             <div className="about-visual">
               <div className="profile-img-wrapper glass-panel">
-                <img src="/ali_profile.png" alt="Lic. PT Ali Wafa" className="profile-img" loading="lazy" />
+                <img src="/ali_profile.webp" alt="Lic. PT Ali Wafa" className="profile-img" loading="lazy" />
               </div>
               <div className="about-features glass-panel">
                 <div className="loyalty-box">
@@ -220,7 +220,7 @@ function Home() {
             
             <div className="why-video-wrapper glass-panel" style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', borderRadius: 'var(--border-radius-lg)', border: '1px solid var(--border-glass)', boxShadow: 'var(--shadow-cyan)' }}>
               <img 
-                src="/why_choose_me.png" 
+                src="/why_choose_me.webp" 
                 alt={language === 'fa' ? 'چرا من را انتخاب کنید' : language === 'en' ? 'Why choose me' : 'Varför välja mig'} 
                 loading="lazy"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
@@ -329,7 +329,7 @@ function Home() {
                     {rev.name[0]}
                   </div>
                   <div>
-                    <h4 style={{ fontSize: '1rem', color: 'var(--text-white)', fontWeight: '600', margin: 0 }}>{rev.name}</h4>
+                    <h3 style={{ fontSize: '1rem', color: 'var(--text-white)', fontWeight: '600', margin: 0 }}>{rev.name}</h3>
                     <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                       {language === 'fa' ? 'برنامه مربیگری اختصاصی' : language === 'en' ? 'Tailored Coaching Program' : 'Skräddarsytt coachingprogram'}
                     </span>
@@ -357,7 +357,7 @@ function Home() {
             <div className="result-img-card glass-panel" style={{ padding: '20px', borderRadius: 'var(--border-radius-lg)', boxShadow: 'var(--shadow-dark)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div className="result-img-wrapper" style={{ width: '100%', aspectRatio: '1.2', borderRadius: 'var(--border-radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)' }}>
                 <img 
-                  src="/transformation_male.png" 
+                  src="/transformation_male.webp" 
                   alt={language === 'fa' ? 'کاهش وزن و قدرت' : language === 'en' ? 'Weight loss & strength' : 'Viktnedgång & styrka'} 
                   loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform var(--transition-normal)' }}
@@ -374,7 +374,7 @@ function Home() {
             <div className="result-img-card glass-panel" style={{ padding: '20px', borderRadius: 'var(--border-radius-lg)', boxShadow: 'var(--shadow-dark)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div className="result-img-wrapper" style={{ width: '100%', aspectRatio: '1.2', borderRadius: 'var(--border-radius-md)', overflow: 'hidden', border: '1px solid var(--border-glass)' }}>
                 <img 
-                  src="/transformation_female.png" 
+                  src="/transformation_female.webp" 
                   alt={language === 'fa' ? 'چربی‌سوزی و سبک زندگی' : language === 'en' ? 'Fat burning & lifestyle' : 'Fettförbränning & livsstil'} 
                   loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform var(--transition-normal)' }}

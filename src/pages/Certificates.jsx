@@ -44,7 +44,7 @@ function Certificates() {
           {/* Certificate 1: IPT */}
           <div className="cert-gallery-card glass-panel" onClick={() => setActiveCert('ipt')}>
             <div className="cert-img-container">
-              <img src="/cert_ipt.png" alt="IntensivePT License" className="cert-gallery-img" />
+              <img src="/cert_ipt.webp" alt="IntensivePT License" className="cert-gallery-img" />
               <div className="cert-hover-overlay">
                 <span className="view-btn">
                   {language === 'fa' ? 'مشاهده مدرک' : language === 'en' ? 'View Certificate' : 'Visa certifikat'}
@@ -60,7 +60,7 @@ function Certificates() {
           {/* Certificate 2: IPT Advanced */}
           <div className="cert-gallery-card glass-panel" onClick={() => setActiveCert('ipt-advanced')}>
             <div className="cert-img-container">
-              <img src="/cert_ipt_advanced.png" alt="IPT Advanced Certificate" className="cert-gallery-img" />
+              <img src="/cert_ipt_advanced.webp" alt="IPT Advanced Certificate" className="cert-gallery-img" />
               <div className="cert-hover-overlay">
                 <span className="view-btn">
                   {language === 'fa' ? 'مشاهده مدرک' : language === 'en' ? 'View Certificate' : 'Visa certifikat'}
@@ -76,7 +76,7 @@ function Certificates() {
           {/* Certificate 3: EREPS */}
           <div className="cert-gallery-card glass-panel" onClick={() => setActiveCert('ereps')}>
             <div className="cert-img-container">
-              <img src="/cert_ereps.png" alt="EREPS Certificate" className="cert-gallery-img" />
+              <img src="/cert_ereps.webp" alt="EREPS Certificate" className="cert-gallery-img" />
               <div className="cert-hover-overlay">
                 <span className="view-btn">
                   {language === 'fa' ? 'مشاهده مدرک' : language === 'en' ? 'View Certificate' : 'Visa certifikat'}
@@ -189,10 +189,10 @@ function Certificates() {
             <img 
               src={
                 activeCert === 'ipt' 
-                  ? '/cert_ipt.png' 
+                  ? '/cert_ipt.webp' 
                   : activeCert === 'ipt-advanced'
-                  ? '/cert_ipt_advanced.png'
-                  : '/cert_ereps.png'
+                  ? '/cert_ipt_advanced.webp'
+                  : '/cert_ereps.webp'
               } 
               alt="High-resolution certificate view" 
               className="cert-modal-img" 

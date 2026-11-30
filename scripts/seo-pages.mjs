@@ -2,15 +2,20 @@
 // beskrivning, canonical, robots och synlig text, så att Google (och sociala medier)
 // ser rätt innehåll direkt – utan att först behöva köra JavaScript.
 // React ersätter den statiska texten med den riktiga sidan när JavaScript laddats.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { SEO_PAGES, NOINDEX_PATHS, FAQ, SITE_URL } from '../src/data/seoPages.js'
 
 const DIST = 'dist'
-const template = readFileSync(join(DIST, 'index.html'), 'utf8')
+// Prestanda: lägg sajtens CSS direkt i HTML:en så att den inte blockerar första renderingen
+// (sparar en extra nätverksförfrågan innan något kan visas).
+const template = readFileSync(join(DIST, 'index.html'), 'utf8').replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/,
+  (tag, href) => `<style>${readFileSync(join(DIST, href), 'utf8').replace(/<\/style/gi, '<\\/style')}</style>`,
+)
 
-// Oförändrad kopia som används för alla övriga adresser (SPA-fallback)
-copyFileSync(join(DIST, 'index.html'), join(DIST, 'spa.html'))
+// Kopia utan sidspecifikt innehåll som används för alla övriga adresser (SPA-fallback)
+writeFileSync(join(DIST, 'spa.html'), template)
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -39,6 +44,8 @@ function render(path, seo, { noindex = false } = {}) {
   html = setMeta(html, 'name', 'twitter:description', seo.description)
   html = setMeta(html, 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
   html = html.replace('</head>', `    <link rel="canonical" href="${url}" />\n  </head>`)
+  // Startsidans största bild (LCP) laddas direkt i stället för när JavaScript har körts
+  if (path === '/') html = html.replace('</head>', '    <link rel="preload" as="image" href="/winter_pt.webp" fetchpriority="high" />\n  </head>')
 
   const faq = FAQ[path]
   if (faq) {
@@ -53,11 +60,13 @@ function render(path, seo, { noindex = false } = {}) {
   if (!noindex) {
     const body = [
       `<h1>${esc(seo.h1)}</h1>`,
+      // Startsidans huvudbild visas direkt från HTML:en (snabbare Largest Contentful Paint)
+      ...(path === '/' ? ['<img src="/winter_pt.webp" width="472" height="811" alt="Ali Wafa – personlig tränare" fetchpriority="high" style="display:block;width:100%;max-width:420px;height:auto;border-radius:16px;margin:16px 0" />'] : []),
       ...seo.intro.map(p => `<p>${esc(p)}</p>`),
       ...(faq ? ['<h2>Vanliga frågor</h2>', ...faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`)] : []),
       `<nav aria-label="Sidor">${NAV.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join(' · ')}</nav>`,
     ].join('')
-    html = html.replace('<div id="root"></div>', `<div id="root"><main style="max-width:760px;margin:0 auto;padding:120px 20px;color:#F3F1EA;font-family:sans-serif;line-height:1.6">${body}</main></div>`)
+    html = html.replace('<div id="root"></div>', `<div id="root"><main style="max-width:760px;margin:0 auto;padding:96px 16px;color:#F3F1EA;font-family:sans-serif;line-height:1.6">${body}</main></div>`)
   }
 
   const file = path === '/' ? join(DIST, 'index.html') : join(DIST, `${path.slice(1)}.html`)

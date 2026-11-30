@@ -638,7 +638,7 @@ function Apply() {
             <div className="body-scan-grid"></div>
             <div className="scan-hud-element scan-hud-top-left">SYS_OK</div>
             <div className="scan-radar"></div>
-            <img src="/body_scanner.png" alt="Body Scanner" className="body-scan-image" />
+            <img src="/body_scanner.webp" alt="Body Scanner" className="body-scan-image" />
             <div className="body-scan-line"></div>
             <div className="body-scan-ring"></div>
             <div className="scan-hud-element scan-hud-bottom-right">{progress}%</div>
@@ -1839,7 +1839,7 @@ function Apply() {
                   src="/cosmic_background_1781471732996.png" 
                   alt="Transformation" 
                   style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px' }}
-                  onError={(e) => { e.target.src = '/why_choose_me.png' }}
+                  onError={(e) => { e.target.src = '/why_choose_me.webp' }}
                 />
                 <div>
                   <h4 style={{ color: '#10b981', margin: '0 0 4px 0', fontSize: '0.98rem', fontWeight: 'bold' }}>

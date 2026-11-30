@@ -25,7 +25,7 @@ function Navbar() {
     <nav className="navbar glass-panel">
       <div className="navbar-container container">
         <Link to="/" className="navbar-logo" onClick={closeMenu} aria-label="Muscle & Focus">
-          <span className="logo-tile"><img src="/logo.png" alt="" className="logo-img" /></span>
+          <span className="logo-tile"><img src="/logo.webp" alt="" className="logo-img" /></span>
           <span className="logo-wordmark">Muscle <span aria-hidden="true">&amp;</span> Focus</span>
         </Link>
 

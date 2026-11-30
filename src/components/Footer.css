@@ -116,7 +116,7 @@
 
 .support-hours {
   font-size: 0.85rem;
-  color: var(--text-dark);
+  color: var(--text-muted);
   line-height: 1.4;
 }
 

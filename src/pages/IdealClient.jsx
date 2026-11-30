@@ -41,7 +41,7 @@ function IdealClient({ isHomepage = false }) {
           <section className="persona-profile-card glass-panel">
             <div className="avatar-wrapper">
               <div className="avatar-placeholder" style={{ padding: '0', overflow: 'hidden' }}>
-                <img src="/sofie_persona.png" alt="Sofie" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src="/sofie_persona.webp" alt="Sofie" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div className="avatar-glow"></div>
             </div>

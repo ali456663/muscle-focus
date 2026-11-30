@@ -22,95 +22,95 @@ function Packages() {
       id: 'summer',
       category: 'campaign',
       icon: Flame,
-      image: '/summer_campaign.png'
+      image: '/summer_campaign.webp'
     },
     {
       id: 'black-friday',
       category: 'campaign',
       icon: Flame,
-      image: '/black_friday.jpg'
+      image: '/black_friday.webp'
     },
     {
       id: 'christmas',
       category: 'campaign',
       icon: Flame,
-      image: '/christmas.jpg'
+      image: '/christmas.webp'
     },
     // Long-term online PT
     {
       id: 'pt-online-26',
       category: 'online-long',
       icon: Dumbbell,
-      image: '/pt_online_26.png'
+      image: '/pt_online_26.webp'
     },
     {
       id: 'next-level-26',
       category: 'online-long',
       icon: Globe,
-      image: '/next_level_26.jpg'
+      image: '/next_level_26.webp'
     },
     {
       id: 'body-reboot-26',
       category: 'online-long',
       icon: Sparkles,
-      image: '/body_reboot_26.jpg'
+      image: '/body_reboot_26.webp'
     },
     {
       id: 'lifestyle-16',
       category: 'online-long',
       icon: UserCheck,
-      image: '/lifestyle_16.png'
+      image: '/lifestyle_16.webp'
     },
     {
       id: 'glute-leg-16',
       category: 'online-long',
       icon: UserCheck,
-      image: '/glute_leg_16.png'
+      image: '/glute_leg_16.webp'
     },
     // Short-term online PT
     {
       id: 'fokus-12',
       category: 'online-short',
       icon: Calendar,
-      image: '/fokus_12.png'
+      image: '/fokus_12.webp'
     },
     {
       id: 'health-8',
       category: 'online-short',
       icon: Calendar,
-      image: '/health_8.png'
+      image: '/health_8.webp'
     },
     {
       id: 'kickstart-4',
       category: 'online-short',
       icon: Calendar,
-      image: '/kickstart_4.png'
+      image: '/kickstart_4.webp'
     },
     // Physical & Nutrition
     {
       id: 'nutrition',
       category: 'physical-nutrition',
       icon: Apple,
-      image: '/nutrition.png'
+      image: '/nutrition.webp'
     },
     {
       id: 'tech-60',
       category: 'physical-nutrition',
       icon: Dumbbell,
-      image: '/tech_60.jpg'
+      image: '/tech_60.webp'
     },
     {
       id: 'individual-pt',
       category: 'physical-nutrition',
       icon: Dumbbell,
-      image: '/individual_pt.jpg'
+      image: '/individual_pt.webp'
     },
     // Free Trial
     {
       id: 'free-trial',
       category: 'online-short',
       icon: Sparkles,
-      image: '/why_choose_me.png'
+      image: '/why_choose_me.webp'
     }
   ].map(pkg => ({
     ...pkg,
@@ -169,9 +169,9 @@ function Packages() {
 
           <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
             <Sparkles size={28} style={{ color: 'var(--accent-gold)', marginBottom: '4px' }} />
-            <h3 style={{ fontSize: '1.5rem', fontFamily: 'var(--font-heading)', color: 'var(--text-white)', margin: 0 }}>
-              {language === 'fa' ? 'راهنمای هوشمند انتخاب پکیj' : language === 'en' ? 'Which package fits your body type & goals?' : 'Vilket paket passar din kroppstyp & träningsmål?'}
-            </h3>
+            <h2 style={{ fontSize: '1.5rem', fontFamily: 'var(--font-heading)', color: 'var(--text-white)', margin: 0 }}>
+              {language === 'fa' ? 'راهنمای هوشمند انتخاب پکیج' : language === 'en' ? 'Which package fits your body type & goals?' : 'Vilket paket passar din kroppstyp & träningsmål?'}
+            </h2>
             <p style={{ color: 'var(--text-silver)', fontSize: '0.95rem', maxWidth: '500px', margin: '0 0 8px 0', lineHeight: '1.5' }}>
               {language === 'fa' 
                 ? 'با وارد کردن قد، وزن و محاسبات شاخص توده بدنی (BMI)، بهترین پکیج تمرینی را پیدا کنید.' 
@@ -234,7 +234,7 @@ function Packages() {
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      backgroundImage: `url(${pkg.image})`,
+                      backgroundImage: `url(${pkg.image.replace(/\.webp$/, '_blur.webp')})`,
                       backgroundSize: 'cover',
                       backgroundPosition: 'center top',
                       filter: 'blur(10px) brightness(0.6)',
@@ -246,6 +246,8 @@ function Packages() {
                   <img 
                     src={pkg.image} 
                     alt={pkg.title} 
+                    loading="lazy"
+                    decoding="async"
                     className="pkg-card-img" 
                     style={{ 
                       position: 'relative',

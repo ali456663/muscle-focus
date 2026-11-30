@@ -8,8 +8,8 @@ const schemaTemplates = {
     name: 'Muscle & Focus',
     description: 'Premium personlig träning, kostrådgivning och coaching online eller på plats med Lic. PT Ali Wafa.',
     url: 'https://www.musclefocusfitness.com',
-    logo: 'https://www.musclefocusfitness.com/logo.png',
-    image: 'https://www.musclefocusfitness.com/hero_fitness.png',
+    logo: 'https://www.musclefocusfitness.com/logo.webp',
+    image: 'https://www.musclefocusfitness.com/hero_fitness.webp',
     telephone: '+46700361289',
     email: 'info.musclefocus@gmail.com',
     address: {
@@ -41,7 +41,7 @@ const schemaTemplates = {
     jobTitle: 'Licensed Personal Trainer',
     description: 'Certifierad personlig tränare med över 8 års erfarenhet inom styrketräning, viktminskning och konditionsträning. Flerspråkig coaching på svenska, engelska, persiska, arabiska, turkiska, tyska, spanska, franska och ryska.',
     url: 'https://www.musclefocusfitness.com',
-    image: 'https://www.musclefocusfitness.com/ali_profile.png',
+    image: 'https://www.musclefocusfitness.com/ali_profile.webp',
     telephone: '+46700361289',
     email: 'info.musclefocus@gmail.com',
     sameAs: [

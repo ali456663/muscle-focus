@@ -406,7 +406,7 @@ function BmiCalculator() {
           {/* Earth / globe section */}
           <div className="earth-animation-wrapper">
             <div className={`earth-container ${spinning ? 'spinning' : ''} ${result ? 'has-result' : ''}`}>
-              <img src="/earth.png" alt="Earth Globe" className="earth-img" />
+              <img src="/earth.webp" alt="Earth Globe" className="earth-img" />
               <div className="earth-glow"></div>
               {spinning && (
                 <div className="cosmic-orbit-ring"></div>
