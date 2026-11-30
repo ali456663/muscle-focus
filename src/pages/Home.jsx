@@ -20,8 +20,10 @@ function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="hero-kicker">{t('heroWelcome').replace(/[\s–-]+$/, '')}</p>
-            <h1 className="hero-headline">{t('heroTitle')}</h1>
+            <h1 className="hero-kicker">
+              {language === 'fa' ? 'مربی شخصی و مربی آنلاین در سودرتلیه و استکهلم' : language === 'en' ? 'Personal trainer & online coach in Södertälje and Stockholm' : 'Personlig tränare & online coach i Södertälje och Stockholm'}
+            </h1>
+            <p className="hero-headline">{t('heroTitle')}</p>
             <p className="hero-lead">{t('heroText')}</p>
             <div className="hero-actions">
               <Link to="/ansok?paket=Gratis%20provperiod%20(14%20dagar)" className="btn-primary">{t('btnConsultation')}</Link>

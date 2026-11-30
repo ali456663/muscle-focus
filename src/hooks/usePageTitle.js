@@ -1,9 +1,12 @@
 import { useEffect } from 'react'
 import { useLanguage } from './useLanguage'
+import { SEO_PAGES, NOINDEX_PATHS, SITE_URL } from '../data/seoPages'
 
 const pageTitles = {
   sv: {
     clientLogin: 'Logga in | Muscle & Focus',
+    localTrainer: SEO_PAGES['/personlig-tranare-sodertalje'].title,
+    onlineCoach: SEO_PAGES['/online-coach'].title,
     clientRegister: 'Skapa konto | Muscle & Focus',
     clientProfile: 'Min profil | Muscle & Focus',
     resetPassword: 'Återställ lösenord | Muscle & Focus',
@@ -23,6 +26,8 @@ const pageTitles = {
   },
   en: {
     clientLogin: 'Log in | Muscle & Focus',
+    localTrainer: 'Personal Trainer in Södertälje | Muscle & Focus',
+    onlineCoach: 'Online Coach & Personal Training Online | Muscle & Focus',
     clientRegister: 'Create account | Muscle & Focus',
     clientProfile: 'My profile | Muscle & Focus',
     resetPassword: 'Reset password | Muscle & Focus',
@@ -73,7 +78,10 @@ export function usePageTitle(pageKey) {
   useEffect(() => {
     const titles = pageTitles[language] || pageTitles['sv']
     const key = { client_login: 'clientLogin', client_register: 'clientRegister', client_profile: 'clientProfile', reset_password: 'resetPassword' }[pageKey] || pageKey
-    const title = titles[key] || titles['home']
+    const path = window.location.pathname.replace(/\/+$/, '') || '/'
+    const seo = SEO_PAGES[path]
+    // På svenska används samma sökordsoptimerade titel som i den förrenderade HTML:en
+    const title = (language === 'sv' && seo?.title) || titles[key] || titles['home']
     document.title = title
 
     // Update Open Graph meta tags
@@ -81,8 +89,24 @@ export function usePageTitle(pageKey) {
     const ogDesc = document.querySelector('meta[property="og:description"]')
     const ogLocale = document.querySelector('meta[property="og:locale"]')
 
+    // Sidspecifik beskrivning, canonical och robots (samma uppgifter som i den förrenderade HTML:en)
+    const description = (language === 'sv' && seo?.description) || ogDescriptions[language] || ogDescriptions['sv']
+    const setMeta = (selector, attrs) => {
+      let el = document.head.querySelector(selector)
+      if (!el) {
+        el = document.createElement(attrs.rel ? 'link' : 'meta')
+        document.head.appendChild(el)
+      }
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
+    }
+    setMeta('meta[name="description"]', { name: 'description', content: description })
+    setMeta('link[rel="canonical"]', { rel: 'canonical', href: SITE_URL + (path === '/' ? '/' : path) })
+    setMeta('meta[property="og:url"]', { property: 'og:url', content: SITE_URL + (path === '/' ? '/' : path) })
+    const noindex = NOINDEX_PATHS.includes(path) || pageKey === 'notFound'
+    setMeta('meta[name="robots"]', { name: 'robots', content: noindex ? 'noindex, nofollow' : 'index, follow' })
+
     if (ogTitle) ogTitle.setAttribute('content', title)
-    if (ogDesc) ogDesc.setAttribute('content', ogDescriptions[language] || ogDescriptions['sv'])
+    if (ogDesc) ogDesc.setAttribute('content', description)
     if (ogLocale) ogLocale.setAttribute('content', language === 'en' ? 'en_US' : language === 'fa' ? 'fa_IR' : 'sv_SE')
 
   }, [language, pageKey])

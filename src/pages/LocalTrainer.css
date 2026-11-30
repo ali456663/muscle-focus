@@ -1,0 +1,29 @@
+.local-page { padding: 120px 0 80px; }
+.local-hero { max-width: 760px; margin-bottom: 48px; }
+.local-kicker { display: inline-block; color: var(--bronze); font-weight: 600; margin-bottom: 12px; }
+.local-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin-bottom: 20px; color: var(--text-white); }
+.local-intro { color: var(--text-silver); font-size: 1.05rem; line-height: 1.7; margin-bottom: 14px; }
+.local-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.local-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 56px; }
+.local-card { padding: 24px; border-radius: var(--border-radius-md, 12px); }
+.local-card h2 { font-size: 1.15rem; margin: 12px 0 8px; color: var(--text-white); }
+.local-card p { color: var(--text-silver); line-height: 1.6; margin: 0; }
+.local-icon { color: var(--bronze); width: 28px; height: 28px; }
+.local-section { margin-bottom: 48px; }
+.local-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 18px; color: var(--text-white); }
+.local-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: step; }
+.local-steps li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-silver); line-height: 1.6; }
+.local-steps svg { color: var(--bronze); flex-shrink: 0; margin-top: 3px; width: 20px; height: 20px; }
+.local-areas { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.local-areas li { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--border-glass); border-radius: 999px; color: var(--text-silver); }
+.local-areas svg { width: 16px; height: 16px; color: var(--bronze); }
+.local-note { color: var(--text-silver); }
+.local-note a { color: var(--bronze); }
+.local-faq { display: grid; gap: 10px; }
+.local-faq details { padding: 16px 20px; border-radius: 10px; }
+.local-faq summary { cursor: pointer; font-weight: 600; color: var(--text-white); }
+.local-faq p { color: var(--text-silver); line-height: 1.6; margin: 10px 0 0; }
+.local-cta { padding: 32px; border-radius: 14px; text-align: center; }
+.local-cta h2 { margin-bottom: 8px; color: var(--text-white); }
+.local-cta p { color: var(--text-silver); margin-bottom: 18px; }
+@media (max-width: 640px) { .local-page { padding-top: 96px; } }

@@ -49,6 +49,8 @@ function Footer() {
 
         <div className="footer-links-group">
           <h3>{t('footerInfoTitle')}</h3>
+          <Link to="/personlig-tranare-sodertalje">{language === 'en' ? 'Personal trainer Södertälje' : language === 'fa' ? 'مربی شخصی سودرتلیه' : 'Personlig tränare Södertälje'}</Link>
+          <Link to="/online-coach">{language === 'en' ? 'Online coach' : language === 'fa' ? 'مربی آنلاین' : 'Online coach'}</Link>
           <Link to="/varfor-styrketrana">{t('whyStrengthLink')}</Link>
           <Link to="/ideal-klient">{t('idealLink')}</Link>
           <Link to="/villkor">{t('termsLink')}</Link>

@@ -7,6 +7,7 @@ import NotFound from './pages/NotFound'
 import Chatbot from './components/Chatbot'
 import CookieBanner from './components/CookieBanner'
 const Packages = lazy(() => import('./pages/Packages'))
+const LocalTrainer = lazy(() => import('./pages/LocalTrainer'))
 const Apply = lazy(() => import('./pages/Apply'))
 const AdminLogin = lazy(() => import('./pages/AdminLogin'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
@@ -46,6 +47,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/bmi" element={<BmiCalculator />} />
           <Route path="/paket" element={<Packages />} />
+          <Route path="/personlig-tranare-sodertalje" element={<LocalTrainer />} />
+          <Route path="/online-coach" element={<LocalTrainer />} />
           <Route path="/hitta-kompis" element={<FindBuddy />} />
            <Route path="/ansok" element={<Apply />} />
           <Route path="/licenser" element={<Certificates />} />
