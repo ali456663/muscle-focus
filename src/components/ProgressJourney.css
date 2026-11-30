@@ -1,0 +1,61 @@
+.pj { margin-top: 36px; color: var(--text-white); }
+.pj-head { margin-bottom: 18px; }
+.pj-kicker { color: var(--bronze); font-weight: 600; font-size: 0.9rem; }
+.pj-head h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 4px 0 8px; }
+.pj-head p { color: var(--text-silver); margin: 0; }
+
+.pj-today { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border-neon); background: var(--bg-card); margin-bottom: 20px; }
+.pj-today strong { display: block; font-size: 1.02rem; }
+.pj-today span { color: var(--text-silver); font-size: 0.88rem; }
+.pj-confirm { background: var(--bronze); color: #111; border: none; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+.pj-confirm:hover { background: var(--bronze-deep); }
+.pj-confirm:focus-visible, .pj-link:focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+.pj-link { background: none; border: none; color: var(--bronze); text-decoration: underline; cursor: pointer; font-size: 0.88rem; }
+
+.pj-log-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 26px; }
+.pj-log-inline .pj-confirm { font-size: 0.9rem; }
+.pj-done { color: #166534; font-weight: 700; }
+
+.pj-rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.pj-ring { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px 10px;
+  border-radius: 14px; border: 1px solid var(--border-glass); background: var(--bg-card); }
+.pj-ring strong { font-size: 0.92rem; }
+.pj-ring span { font-size: 0.78rem; color: var(--text-silver); line-height: 1.35; }
+.pj-ring-track { fill: none; stroke: var(--fern-line); stroke-width: 7; }
+.pj-ring-value { fill: none; stroke: var(--bronze); stroke-width: 7; stroke-linecap: round; transition: stroke-dasharray 0.6s ease; }
+.pj-ring-text { fill: var(--text-white); font-size: 17px; font-weight: 800; }
+
+.pj-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.pj-charts figure { margin: 0; padding: 14px 14px 6px; border-radius: 14px; border: 1px solid var(--border-glass); background: var(--bg-card); }
+.pj-charts figcaption { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+.pj-chart { width: 100%; height: auto; display: block; }
+.pj-grid { stroke: var(--fern-line); stroke-width: 1; }
+.pj-axis { fill: var(--text-muted); font-size: 11px; }
+.pj-axis-today { fill: var(--bronze); font-weight: 800; }
+.pj-bar { fill: var(--bronze); }
+.pj-bar-group:hover .pj-bar { fill: var(--bronze-deep); }
+.pj-line { fill: none; stroke: var(--bronze); stroke-width: 2; }
+.pj-dot { fill: var(--bronze); stroke: var(--moss); stroke-width: 2; }
+
+.pj-subtitle { font-size: 1.3rem; margin: 0 0 12px; }
+.pj-road-wrap { position: relative; max-width: 560px; margin: 0 0 24px; }
+.pj-road { position: absolute; left: 0; top: 0; }
+.pj-road-base { fill: none; stroke: #0b0f0c; stroke-width: 20; stroke-linecap: round; }
+.pj-road-dash { fill: none; stroke: var(--chalk); stroke-width: 2; stroke-dasharray: 8 8; opacity: 0.55; }
+.pj-stop { fill: var(--moss); stroke: var(--fern-line); stroke-width: 3; }
+.pj-stop-on { fill: var(--bronze); stroke: var(--chalk); }
+.pj-stop-halo { fill: none; stroke: var(--bronze); stroke-width: 2; opacity: 0.5; }
+.pj-stop-icon { font-size: 16px; fill: #111; }
+.pj-stops { list-style: none; margin: 0; padding: 0; }
+.pj-stops li { position: absolute; left: 136px; right: 0; display: flex; flex-direction: column; gap: 2px; opacity: 0.6; }
+.pj-stops li.on { opacity: 1; }
+.pj-stops strong { font-size: 0.95rem; }
+.pj-stops span { font-size: 0.8rem; color: var(--text-silver); line-height: 1.35; }
+
+.pj-table { margin-bottom: 10px; }
+.pj-table summary { cursor: pointer; color: var(--bronze); font-weight: 600; }
+.pj-table table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+.pj-table th, .pj-table td { padding: 8px; border-bottom: 1px solid var(--fern-line); text-align: left; }
+.pj-note { font-size: 0.78rem; color: var(--text-muted); }
+

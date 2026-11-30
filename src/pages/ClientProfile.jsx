@@ -20,6 +20,7 @@ import BodyTransformation from '../components/BodyTransformation'
 import CustomExtras from '../components/CustomExtras'
 import RestDayCard from '../components/RestDayCard'
 import MealPlanWeek from '../components/MealPlanWeek'
+import ProgressJourney, { LogSessionButton } from '../components/ProgressJourney'
 import { computeNutrition } from '../utils/nutrition'
 import './ClientProfile.css'
 
@@ -4918,6 +4919,9 @@ function ClientProfile() {
                   </div>
                   )}
 
+                  {/* Bekräfta passet – bygger diagrammen under fliken Min drömkropp */}
+                  <LogSessionButton storageKey={`mf_sessions_${getExtrasUserKey()}`} day={currentDay} week={activeWeek} weightKg={programData?.weight} />
+
                   <CustomExtras durationMin={currentDay.durationMin} key={`mf_extra_${getExtrasUserKey()}_w${activeWeek}_d${currentDay.day}`} storageKey={`mf_extra_${getExtrasUserKey()}_w${activeWeek}_d${currentDay.day}`} />
 
                   {/* Section 3: KOMMENTAR */}
@@ -5051,6 +5055,7 @@ function ClientProfile() {
       {mainTab === 'dream' && profile && (
         <div className="fade-in">
           <BodyTransformation data={programData} />
+          <ProgressJourney data={programData || {}} program={program} dayOfTrial={dayOfTrial} storageKey={`mf_sessions_${getExtrasUserKey()}`} />
         </div>
       )}
 
