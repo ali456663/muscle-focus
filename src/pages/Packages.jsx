@@ -134,7 +134,7 @@ function Packages() {
     <div className={`packages-page container ${language === 'fa' ? 'rtl-align' : ''}`}>
       <div className="packages-header section-header center">
         <span className="subtitle">{t('packagesSubtitle')}</span>
-        <h2>{t('packagesTitle')}</h2>
+        <h1 className="packages-title">{t('packagesTitle')}</h1>
         <p className="packages-intro">
           {t('packagesIntro')}
         </p>

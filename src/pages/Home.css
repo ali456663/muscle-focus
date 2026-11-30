@@ -168,7 +168,8 @@
   margin-bottom: 10px;
 }
 
-.section-header h2 {
+.section-header h2,
+.section-header h1.packages-title {
   font-size: clamp(2.1rem, 4.2vw, 3.1rem);
 }
 
@@ -946,8 +947,13 @@
 
 .hero-kicker {
   color: var(--bronze);
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+  font-stretch: 100%;
+  text-transform: none;
   margin-bottom: 14px;
 }
 
