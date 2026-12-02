@@ -9,11 +9,11 @@ export const SITE_URL = 'https://www.musclefocusfitness.com'
 export const SEO_PAGES = {
   '/': {
     title: 'Personlig tränare & online coach i Södertälje och Stockholm | Muscle & Focus',
-    description: 'Personlig tränare och online coach Ali Wafa i Södertälje och Stockholm. Skräddarsytt träningsprogram och kostschema – prova gratis i 14 dagar.',
+    description: 'Starta din 2 veckors gratis provperiod idag! Personlig tränare & online coach Ali Wafa i Södertälje och Stockholm. Skräddarsytt träningsprogram och kostschema – 0 kr, ingen bindningstid.',
     h1: 'Personlig tränare & online coach i Södertälje och Stockholm',
     intro: [
       'Muscle & Focus är personlig träning och online coaching med licensierade PT:n Ali Wafa. Du får ett träningsprogram och kostschema byggt för just din kropp, ditt mål och din vardag – oavsett om du vill gå ner i vikt, bygga muskler eller komma igång med träningen.',
-      'Träna på plats i Södertälje och Stockholm eller med online coaching var du än bor i Sverige. Prova gratis i 14 dagar.',
+      'Träna på plats i Södertälje och Stockholm eller med online coaching var du än bor i Sverige. Starta din 2 veckors gratis provperiod (14 dagar, 0 kr, ingen bindningstid) direkt idag.',
     ],
   },
   '/personlig-tranare-sodertalje': {

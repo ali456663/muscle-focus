@@ -54,17 +54,17 @@ function Home() {
         </div>
       </section>
 
-      {/* Kampanj: gratis provperiod (tjänsten färdigställs) */}
+      {/* Kampanj: 2 veckors gratis provperiod (aktiv nu) */}
       <section className="trial-strip">
         <div className="container">
           <Link to="/ansok?paket=Gratis%20provperiod%20(14%20dagar)" className="trial-card">
-            <img src="/banner_trainers.webp" alt="" className="trial-card-img" loading="lazy" />
+            <img src="/banner_trainers.webp" alt="2 veckors gratis provperiod – Personlig tränare & online coach i Södertälje och Stockholm" className="trial-card-img" loading="lazy" />
             <div className="trial-card-body">
-              <h2>{language === 'fa' ? 'دوره آزمایشی رایگان ۲ هفته‌ای را شروع کنید' : language === 'en' ? 'Start your 2-week free trial' : 'Starta din 2-veckors gratis provperiod'}</h2>
-              <p>{language === 'fa' ? 'برنامه تمرینی و غذایی شخصی برای دو هفته – رایگان و بدون تعهد.' : language === 'en' ? 'A personal training program and nutrition plan for two weeks – free and with no commitment.' : 'Personligt träningsprogram och kostschema i två veckor – utan kostnad och utan bindning.'}</p>
-              <p className="trial-note">
-                <img src="/arbete_pagar.webp" alt="" width="18" height="16" />
-                {language === 'fa' ? 'این سرویس در حال تکمیل است – اعلام علاقه کنید تا با شما تماس بگیریم.' : language === 'en' ? 'This service is being finalized – register your interest and we will contact you.' : 'Tjänsten färdigställs just nu – anmäl intresse så hör vi av oss.'}
+              <h2>{language === 'fa' ? 'دوره آزمایشی رایگان ۲ هفته‌ای را شروع کنید' : language === 'en' ? 'Start your 2-week free trial today' : 'Starta din 2-veckors gratis provperiod idag'}</h2>
+              <p>{language === 'fa' ? 'برنامه تمرینی و غذایی شخصی برای دو هفته – رایگان و بدون تعهد.' : language === 'en' ? 'A personal training program and nutrition plan for two weeks – free and with no commitment.' : 'Personligt träningsprogram och kostschema i två veckor – utan kostnad och utan bindningstid.'}</p>
+              <p className="trial-note" style={{ color: '#4ade80' }}>
+                <CheckCircle size={17} style={{ flexShrink: 0 }} />
+                {language === 'fa' ? 'هم‌اکنون فعال است! ۰ کرون، بدون تعهد – همین امروز شروع کنید.' : language === 'en' ? 'Open now! 0 SEK, no commitment – get started in 2 minutes.' : 'Öppen nu! 0 kr, ingen bindningstid – kom igång på 2 minuter.'}
               </p>
             </div>
           </Link>
